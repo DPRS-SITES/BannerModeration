@@ -1,1110 +1,1546 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FluxerBanners Moderation</title>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Google+Sans+Display:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
-<style>
-  :root {
-    --md-sys-color-primary: #FFA0CB;
-    --md-sys-color-on-primary: #5C0F39;
-    --md-sys-color-primary-container: #98064F;
-    --md-sys-color-on-primary-container: #FFD9E9;
-    --md-sys-color-secondary: #E3B7CC;
-    --md-sys-color-on-secondary: #47212F;
-    --md-sys-color-secondary-container: #5F3346;
-    --md-sys-color-on-secondary-container: #FFD9E9;
-    --md-sys-color-tertiary: #D9AE6D;
-    --md-sys-color-on-tertiary: #3F2D00;
-    --md-sys-color-tertiary-container: #5A4300;
-    --md-sys-color-on-tertiary-container: #F5DFAE;
-    --md-sys-color-error: #F2B8B5;
-    --md-sys-color-on-error: #601410;
-    --md-sys-color-error-container: #8C1D18;
-    --md-sys-color-on-error-container: #F9DEDC;
-    --md-sys-color-background: #1A1116;
-    --md-sys-color-on-background: #F1DEE7;
-    --md-sys-color-surface: #1A1116;
-    --md-sys-color-on-surface: #F1DEE7;
-    --md-sys-color-surface-variant: #52434A;
-    --md-sys-color-on-surface-variant: #D6C1CA;
-    --md-sys-color-outline: #A08D95;
-    --md-sys-color-outline-variant: #52434A;
-    --md-sys-color-surface-container-lowest: #120C10;
-    --md-sys-color-surface-container-low: #201720;
-    --md-sys-color-surface-container: #251A24;
-    --md-sys-color-surface-container-high: #30232E;
-    --md-sys-color-surface-container-highest: #3B2D38;
-    --md-sys-color-inverse-surface: #F1DEE7;
-    --md-sys-color-inverse-on-surface: #38222D;
-    --md-sys-color-inverse-primary: #98064F;
-    --theme-accent-rgb: 255, 160, 203;
-  }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FluxerBanners Moderation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Google+Sans+Display:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+    <style>
+        :root {
+            --md-sys-color-primary: #FFA0CB;
+            --md-sys-color-on-primary: #5C0F39;
+            --md-sys-color-primary-container: #98064F;
+            --md-sys-color-on-primary-container: #FFD9E9;
+            --md-sys-color-secondary: #E3B7CC;
+            --md-sys-color-on-secondary: #47212F;
+            --md-sys-color-secondary-container: #5F3346;
+            --md-sys-color-on-secondary-container: #FFD9E9;
+            --md-sys-color-tertiary: #D9AE6D;
+            --md-sys-color-on-tertiary: #3F2D00;
+            --md-sys-color-tertiary-container: #5A4300;
+            --md-sys-color-on-tertiary-container: #F5DFAE;
+            --md-sys-color-error: #F2B8B5;
+            --md-sys-color-on-error: #601410;
+            --md-sys-color-error-container: #8C1D18;
+            --md-sys-color-on-error-container: #F9DEDC;
+            --md-sys-color-background: #1A1116;
+            --md-sys-color-on-background: #F1DEE7;
+            --md-sys-color-surface: #1A1116;
+            --md-sys-color-on-surface: #F1DEE7;
+            --md-sys-color-surface-variant: #52434A;
+            --md-sys-color-on-surface-variant: #D6C1CA;
+            --md-sys-color-outline: #A08D95;
+            --md-sys-color-outline-variant: #52434A;
+            --md-sys-color-surface-container-lowest: #120C10;
+            --md-sys-color-surface-container-low: #201720;
+            --md-sys-color-surface-container: #251A24;
+            --md-sys-color-surface-container-high: #30232E;
+            --md-sys-color-surface-container-highest: #3B2D38;
+            --md-sys-color-inverse-surface: #F1DEE7;
+            --md-sys-color-inverse-on-surface: #38222D;
+            --md-sys-color-inverse-primary: #98064F;
+            --theme-accent-rgb: 255, 160, 203;
+        }
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-  body {
-    font-family: 'Google Sans', sans-serif;
-    background: var(--md-sys-color-background);
-    color: var(--md-sys-color-on-background);
-    min-height: 100vh;
-  }
+        body {
+            font-family: 'Google Sans', sans-serif;
+            background: var(--md-sys-color-background);
+            color: var(--md-sys-color-on-background);
+            min-height: 100vh;
+        }
 
-  .top-bar {
-    background: var(--md-sys-color-surface-container);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 16px;
-    height: 64px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    border-bottom: 1px solid var(--md-sys-color-outline-variant);
-  }
-  .top-bar .material-icons-round { color: var(--md-sys-color-on-surface-variant); font-size: 24px; }
-  .top-bar h1 {
-    font-family: 'Google Sans Display', sans-serif;
-    font-size: 21px;
-    font-weight: 500;
-    color: var(--md-sys-color-on-surface);
-    flex: 1;
-  }
-  .top-bar .sub {
-    font-size: 12px;
-    color: var(--md-sys-color-on-surface-variant);
-    margin-top: 1px;
-  }
-  .top-bar .badge {
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
-    border-radius: 20px;
-    padding: 4px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.2px;
-  }
+        .top-bar {
+            background: var(--md-sys-color-surface-container);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 16px;
+            height: 64px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--md-sys-color-outline-variant);
+        }
 
-  .layout {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 24px 16px 60px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
+        .top-bar .material-icons-round {
+            color: var(--md-sys-color-on-surface-variant);
+            font-size: 24px;
+        }
 
-  .card {
-    background: var(--md-sys-color-surface-container-low);
-    border-radius: 16px;
-    padding: 20px;
-    border: 1px solid var(--md-sys-color-outline-variant);
-  }
-  .card-title {
-    font-size: 14px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--md-sys-color-primary);
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .card-title .material-icons-round { font-size: 18px; }
-  .card-sub {
-    font-size: 12px;
-    color: var(--md-sys-color-on-surface-variant);
-    margin-bottom: 16px;
-    line-height: 1.5;
-  }
-  .card-sub code {
-    background: var(--md-sys-color-surface-container-highest);
-    border-radius: 4px;
-    padding: 1px 6px;
-    font-family: 'Roboto Mono', monospace;
-    font-size: 11px;
-    color: var(--md-sys-color-primary);
-  }
+        .top-bar h1 {
+            font-family: 'Google Sans Display', sans-serif;
+            font-size: 21px;
+            font-weight: 500;
+            color: var(--md-sys-color-on-surface);
+            flex: 1;
+        }
 
-  .url-row {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .url-input-wrap {
-    flex: 1;
-    min-width: 200px;
-    position: relative;
-  }
-  .url-input-wrap .material-icons-round {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: 20px;
-    pointer-events: none;
-  }
-  .field {
-    width: 100%;
-    background: var(--md-sys-color-surface-container-highest);
-    border: 1px solid var(--md-sys-color-outline);
-    border-radius: 12px;
-    color: var(--md-sys-color-on-surface);
-    font-family: 'Roboto Mono', monospace;
-    font-size: 13px;
-    padding: 14px 14px 14px 44px;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .field:focus { border-color: var(--md-sys-color-primary); }
-  .field::placeholder { color: var(--md-sys-color-on-surface-variant); font-family: 'Google Sans', sans-serif; }
+        .top-bar .sub {
+            font-size: 12px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-top: 1px;
+        }
 
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border: none;
-    border-radius: 20px;
-    font-family: 'Google Sans', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    cursor: pointer;
-    padding: 10px 20px;
-    transition: all 0.2s;
-    white-space: nowrap;
-    letter-spacing: 0.1px;
-  }
-  .btn .material-icons-round { font-size: 18px; }
-  .btn-filled {
-    background: var(--md-sys-color-primary);
-    color: var(--md-sys-color-on-primary);
-  }
-  .btn-filled:hover { filter: brightness(1.1); box-shadow: 0 2px 8px rgba(var(--theme-accent-rgb),0.3); }
-  .btn-tonal {
-    background: var(--md-sys-color-secondary-container);
-    color: var(--md-sys-color-on-secondary-container);
-  }
-  .btn-tonal:hover { filter: brightness(1.1); }
-  .btn-outlined {
-    background: transparent;
-    border: 1px solid var(--md-sys-color-outline);
-    color: var(--md-sys-color-primary);
-  }
-  .btn-outlined:hover { background: rgba(var(--theme-accent-rgb),0.08); }
-  .btn-danger {
-    background: var(--md-sys-color-error-container);
-    color: var(--md-sys-color-on-error-container);
-  }
-  .btn-danger:hover { filter: brightness(1.1); box-shadow: 0 2px 8px rgba(242,184,181,0.3); }
-  .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+        .top-bar .badge {
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            border-radius: 20px;
+            padding: 4px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
 
-  .toolbar {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-  .search-wrap {
-    flex: 1;
-    min-width: 200px;
-    position: relative;
-  }
-  .search-wrap .material-icons-round {
-    position: absolute;
-    left: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: 20px;
-    pointer-events: none;
-  }
-  #searchInput {
-    background: var(--md-sys-color-surface-container-highest);
-    border: 1px solid var(--md-sys-color-outline);
-    border-radius: 28px;
-    color: var(--md-sys-color-on-surface);
-    font-family: 'Google Sans', sans-serif;
-    font-size: 15px;
-    padding: 12px 16px 12px 46px;
-    outline: none;
-    width: 100%;
-    transition: border-color 0.2s, box-shadow 0.2s;
-  }
-  #searchInput:focus {
-    border-color: var(--md-sys-color-primary);
-    box-shadow: 0 0 0 3px rgba(var(--theme-accent-rgb),0.15);
-  }
-  #searchInput::placeholder { color: var(--md-sys-color-on-surface-variant); }
+        .layout {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 24px 16px 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
 
-  .count-label {
-    font-size: 13px;
-    color: var(--md-sys-color-on-surface-variant);
-    white-space: nowrap;
-  }
+        .card {
+            background: var(--md-sys-color-surface-container-low);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--md-sys-color-outline-variant);
+        }
 
-  #bannerList {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--md-sys-color-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-  .banner-card {
-    background: var(--md-sys-color-surface-container);
-    border: 1px solid var(--md-sys-color-outline-variant);
-    border-radius: 16px;
-    overflow: hidden;
-    transition: border-color 0.2s, box-shadow 0.2s;
-    animation: slideIn 0.2s ease;
-  }
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateY(-8px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .banner-card:hover { border-color: var(--md-sys-color-outline); box-shadow: 0 2px 12px rgba(0,0,0,0.35); }
-  .banner-card.editing { border-color: var(--md-sys-color-primary); }
+        .card-title .material-icons-round {
+            font-size: 18px;
+        }
 
-  .banner-header {
-    display: flex;
-    align-items: center;
-    padding: 10px 16px;
-    gap: 14px;
-    cursor: pointer;
-    user-select: none;
-  }
-  .banner-thumb {
-    width: 72px; height: 40px;
-    border-radius: 10px;
-    background: var(--md-sys-color-surface-container-highest);
-    flex-shrink: 0;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-  }
-  .banner-thumb img {
-    width: 100%; height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .banner-thumb .material-icons-round {
-    font-size: 18px;
-    color: var(--md-sys-color-on-surface-variant);
-  }
-  .banner-meta { flex: 1; overflow: hidden; }
-  .banner-name {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--md-sys-color-on-surface);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    font-family: 'Roboto Mono', monospace;
-  }
-  .banner-file {
-    font-size: 11.5px;
-    color: var(--md-sys-color-on-surface-variant);
-    margin-top: 2px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .banner-actions { display: flex; gap: 4px; align-items: center; }
-  .icon-btn {
-    background: none;
-    border: none;
-    border-radius: 50%;
-    width: 36px; height: 36px;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-    color: var(--md-sys-color-on-surface-variant);
-    transition: background 0.15s, color 0.15s;
-  }
-  .icon-btn:hover { background: rgba(255,255,255,0.08); color: var(--md-sys-color-on-surface); }
-  .icon-btn.delete:hover { background: rgba(242,184,181,0.12); color: var(--md-sys-color-error); }
-  .icon-btn .material-icons-round { font-size: 20px; }
-  .top-bar-icon-btn {
-    width: 40px;
-    height: 40px;
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
-    flex-shrink: 0;
-  }
-  .top-bar-icon-btn:hover { filter: brightness(1.15); background: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); }
-  .expand-arrow {
-    transition: transform 0.2s;
-    color: var(--md-sys-color-on-surface-variant);
-  }
-  .expand-arrow.open { transform: rotate(180deg); }
+        .card-sub {
+            font-size: 12px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
 
-  .banner-body {
-    display: none;
-    padding: 0 16px 18px;
-    flex-direction: column;
-    gap: 14px;
-    border-top: 1px solid var(--md-sys-color-outline-variant);
-  }
-  .banner-body.open { display: flex; }
+        .card-sub code {
+            background: var(--md-sys-color-surface-container-highest);
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 11px;
+            color: var(--md-sys-color-primary);
+        }
 
-  .full-preview-wrap {
-    margin-top: 14px;
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--md-sys-color-surface-container-lowest);
-    border: 1px solid var(--md-sys-color-outline-variant);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 120px;
-  }
-  .full-preview-wrap img {
-    width: 100%;
-    max-height: 420px;
-    object-fit: contain;
-    display: block;
-  }
-  .preview-error {
-    padding: 24px;
-    font-size: 13px;
-    color: var(--md-sys-color-on-surface-variant);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-  }
-  .preview-error .material-icons-round { font-size: 28px; opacity: 0.6; }
+        .url-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
 
-  .banner-links {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-top: 4px;
-  }
-  .link-chip {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--md-sys-color-surface-container-high);
-    border: 1px solid var(--md-sys-color-outline-variant);
-    border-radius: 20px;
-    padding: 8px 16px;
-    font-size: 13px;
-    color: var(--md-sys-color-on-surface);
-    cursor: pointer;
-    transition: all 0.15s;
-    text-decoration: none;
-  }
-  .link-chip:hover {
-    background: var(--md-sys-color-secondary-container);
-    color: var(--md-sys-color-on-secondary-container);
-    border-color: var(--md-sys-color-secondary-container);
-  }
-  .link-chip .material-icons-round { font-size: 16px; }
-  .link-chip.danger:hover {
-    background: var(--md-sys-color-error-container);
-    color: var(--md-sys-color-on-error-container);
-  }
+        .url-input-wrap {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
 
-  .field-group { display: flex; flex-direction: column; gap: 4px; }
-  .field-label {
-    font-size: 11px;
-    font-weight: 500;
-    color: var(--md-sys-color-on-surface-variant);
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-  }
-  .mono-line {
-    font-family: 'Roboto Mono', monospace;
-    font-size: 12.5px;
-    color: var(--md-sys-color-on-surface-variant);
-    word-break: break-all;
-    background: var(--md-sys-color-surface-container-high);
-    border-radius: 8px;
-    padding: 8px 12px;
-  }
+        .url-input-wrap .material-icons-round {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--md-sys-color-on-surface-variant);
+            font-size: 20px;
+            pointer-events: none;
+        }
 
-  #snackbar {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: var(--md-sys-color-inverse-surface);
-    color: var(--md-sys-color-inverse-on-surface);
-    border-radius: 8px;
-    padding: 14px 20px;
-    font-size: 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    z-index: 999;
-    transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-    white-space: nowrap;
-  }
-  #snackbar.show { transform: translateX(-50%) translateY(0); }
-  #snackbar .material-icons-round { font-size: 20px; color: var(--md-sys-color-primary); }
+        .field {
+            width: 100%;
+            background: var(--md-sys-color-surface-container-highest);
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: 12px;
+            color: var(--md-sys-color-on-surface);
+            font-family: 'Roboto Mono', monospace;
+            font-size: 13px;
+            padding: 14px 14px 14px 44px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
 
-  .empty-state {
-    text-align: center;
-    padding: 48px 24px;
-    color: var(--md-sys-color-on-surface-variant);
-    display: none;
-  }
-  .empty-state .material-icons-round { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
-  .empty-state p { font-size: 15px; }
+        .field:focus {
+            border-color: var(--md-sys-color-primary);
+        }
 
-  .spinner {
-    width: 20px; height: 20px;
-    border: 2px solid rgba(var(--theme-accent-rgb),0.3);
-    border-top-color: var(--md-sys-color-primary);
-    border-radius: 50%;
-    animation: spin 0.7s linear infinite;
-    display: none;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .spin-icon { animation: spin 0.8s linear infinite; display: inline-block; }
+        .field::placeholder {
+            color: var(--md-sys-color-on-surface-variant);
+            font-family: 'Google Sans', sans-serif;
+        }
 
-  .highlight { background: rgba(var(--theme-accent-rgb),0.25); border-radius: 3px; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            border-radius: 20px;
+            font-family: 'Google Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 10px 20px;
+            transition: all 0.2s;
+            white-space: nowrap;
+            letter-spacing: 0.1px;
+        }
 
-  .skip-note {
-    font-size: 12px;
-    color: var(--md-sys-color-on-surface-variant);
-    margin-top: 10px;
-    display: none;
-    align-items: center;
-    gap: 6px;
-  }
-  .skip-note .material-icons-round { font-size: 15px; }
+        .btn .material-icons-round {
+            font-size: 18px;
+        }
 
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.6);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    padding: 16px;
-  }
-  .modal-overlay.open { display: flex; }
-  .modal-card {
-    background: var(--md-sys-color-surface-container-high);
-    border-radius: 20px;
-    padding: 24px;
-    width: 100%;
-    max-width: 380px;
-    border: 1px solid var(--md-sys-color-outline-variant);
-    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
-  }
-  .modal-header {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-  .modal-header .material-icons-round:first-child { color: var(--md-sys-color-primary); font-size: 20px; }
-  .modal-header h2 {
-    flex: 1;
-    font-family: 'Google Sans Display', sans-serif;
-    font-size: 18px;
-    font-weight: 500;
-    color: var(--md-sys-color-on-surface);
-  }
-  .modal-body { margin-bottom: 22px; display: flex; flex-direction: column; gap: 16px; }
-  .modal-input {
-    width: 100%;
-    background: var(--md-sys-color-surface-container-highest);
-    border: 1px solid var(--md-sys-color-outline);
-    border-radius: 12px;
-    color: var(--md-sys-color-on-surface);
-    font-family: 'Roboto Mono', monospace;
-    font-size: 14px;
-    padding: 13px 14px;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .modal-input:focus { border-color: var(--md-sys-color-primary); }
-  .modal-input::placeholder { color: var(--md-sys-color-on-surface-variant); font-family: 'Google Sans', sans-serif; }
-  .color-field-wrap {
-    display: flex;
-    align-items: center;
-    background: var(--md-sys-color-surface-container-highest);
-    border: 1px solid var(--md-sys-color-outline);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-top: 8px;
-    transition: border-color 0.2s;
-  }
-  .color-field-wrap:focus-within { border-color: var(--md-sys-color-primary); }
-  .color-field-input {
-    flex: 1;
-    min-width: 0;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: var(--md-sys-color-on-surface);
-    font-family: 'Roboto Mono', monospace;
-    font-size: 14px;
-    padding: 13px 14px;
-  }
-  .color-field-input::placeholder { color: var(--md-sys-color-on-surface-variant); }
-  .color-field-divider {
-    width: 1px;
-    align-self: stretch;
-    margin: 8px 0;
-    background: var(--md-sys-color-outline-variant);
-  }
-  .color-field-swatch {
-    width: 46px;
-    height: 46px;
-    border: none;
-    background: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    position: relative;
-  }
-  .color-field-swatch:hover { background: rgba(255,255,255,0.06); }
-  .swatch-dot {
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 2px solid rgba(255,255,255,0.55);
-    display: block;
-    transition: background 0.15s;
-  }
-  .color-picker-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
-    border: none;
-    padding: 0;
-  }
-  .modal-actions {
-    display: flex;
-    gap: 10px;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-  }
-  .file-drop {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: var(--md-sys-color-surface-container-highest);
-    border: 1px dashed var(--md-sys-color-outline);
-    border-radius: 12px;
-    padding: 12px 14px;
-    cursor: pointer;
-    transition: border-color 0.2s, background 0.2s;
-  }
-  .file-drop:hover { border-color: var(--md-sys-color-primary); background: var(--md-sys-color-surface-container-high); }
-  .file-drop-preview {
-    width: 48px; height: 48px;
-    border-radius: 10px;
-    background: var(--md-sys-color-surface-container-high);
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
-    flex-shrink: 0;
-    color: var(--md-sys-color-on-surface-variant);
-  }
-  .file-drop-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .file-drop-text {
-    font-size: 13px;
-    color: var(--md-sys-color-on-surface-variant);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-</style>
+        .btn-filled {
+            background: var(--md-sys-color-primary);
+            color: var(--md-sys-color-on-primary);
+        }
+
+        .btn-filled:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 2px 8px rgba(var(--theme-accent-rgb), 0.3);
+        }
+
+        .btn-tonal {
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+        }
+
+        .btn-tonal:hover {
+            filter: brightness(1.1);
+        }
+
+        .btn-outlined {
+            background: transparent;
+            border: 1px solid var(--md-sys-color-outline);
+            color: var(--md-sys-color-primary);
+        }
+
+        .btn-outlined:hover {
+            background: rgba(var(--theme-accent-rgb), 0.08);
+        }
+
+        .btn-danger {
+            background: var(--md-sys-color-error-container);
+            color: var(--md-sys-color-on-error-container);
+        }
+
+        .btn-danger:hover {
+            filter: brightness(1.1);
+            box-shadow: 0 2px 8px rgba(242, 184, 181, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.38;
+            cursor: not-allowed;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-wrap {
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-wrap .material-icons-round {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--md-sys-color-on-surface-variant);
+            font-size: 20px;
+            pointer-events: none;
+        }
+
+        #searchInput {
+            background: var(--md-sys-color-surface-container-highest);
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: 28px;
+            color: var(--md-sys-color-on-surface);
+            font-family: 'Google Sans', sans-serif;
+            font-size: 15px;
+            padding: 12px 16px 12px 46px;
+            outline: none;
+            width: 100%;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        #searchInput:focus {
+            border-color: var(--md-sys-color-primary);
+            box-shadow: 0 0 0 3px rgba(var(--theme-accent-rgb), 0.15);
+        }
+
+        #searchInput::placeholder {
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        .count-label {
+            font-size: 13px;
+            color: var(--md-sys-color-on-surface-variant);
+            white-space: nowrap;
+        }
+
+        #bannerList {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .banner-card {
+            background: var(--md-sys-color-surface-container);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            animation: slideIn 0.2s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .banner-card:hover {
+            border-color: var(--md-sys-color-outline);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+        }
+
+        .banner-card.editing {
+            border-color: var(--md-sys-color-primary);
+        }
+
+        .banner-header {
+            display: flex;
+            align-items: center;
+            padding: 10px 16px;
+            gap: 14px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .banner-thumb {
+            width: 72px;
+            height: 40px;
+            border-radius: 10px;
+            background: var(--md-sys-color-surface-container-highest);
+            flex-shrink: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .banner-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .banner-thumb .material-icons-round {
+            font-size: 18px;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        .banner-meta {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .banner-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--md-sys-color-on-surface);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .banner-file {
+            font-size: 11.5px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .banner-actions {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--md-sys-color-on-surface-variant);
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--md-sys-color-on-surface);
+        }
+
+        .icon-btn.delete:hover {
+            background: rgba(242, 184, 181, 0.12);
+            color: var(--md-sys-color-error);
+        }
+
+        .icon-btn .material-icons-round {
+            font-size: 20px;
+        }
+
+        .top-bar-icon-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+            flex-shrink: 0;
+        }
+
+        .top-bar-icon-btn:hover {
+            filter: brightness(1.15);
+            background: var(--md-sys-color-primary-container);
+            color: var(--md-sys-color-on-primary-container);
+        }
+
+        .expand-arrow {
+            transition: transform 0.2s;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        .expand-arrow.open {
+            transform: rotate(180deg);
+        }
+
+        .banner-body {
+            display: none;
+            padding: 0 16px 18px;
+            flex-direction: column;
+            gap: 14px;
+            border-top: 1px solid var(--md-sys-color-outline-variant);
+        }
+
+        .banner-body.open {
+            display: flex;
+        }
+
+        .full-preview-wrap {
+            margin-top: 14px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--md-sys-color-surface-container-lowest);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .full-preview-wrap img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .preview-error {
+            padding: 24px;
+            font-size: 13px;
+            color: var(--md-sys-color-on-surface-variant);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .preview-error .material-icons-round {
+            font-size: 28px;
+            opacity: 0.6;
+        }
+
+        .banner-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+
+        .link-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--md-sys-color-surface-container-high);
+            border: 1px solid var(--md-sys-color-outline-variant);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 13px;
+            color: var(--md-sys-color-on-surface);
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+        }
+
+        .link-chip:hover {
+            background: var(--md-sys-color-secondary-container);
+            color: var(--md-sys-color-on-secondary-container);
+            border-color: var(--md-sys-color-secondary-container);
+        }
+
+        .link-chip .material-icons-round {
+            font-size: 16px;
+        }
+
+        .link-chip.danger:hover {
+            background: var(--md-sys-color-error-container);
+            color: var(--md-sys-color-on-error-container);
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--md-sys-color-on-surface-variant);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .mono-line {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 12.5px;
+            color: var(--md-sys-color-on-surface-variant);
+            word-break: break-all;
+            background: var(--md-sys-color-surface-container-high);
+            border-radius: 8px;
+            padding: 8px 12px;
+        }
+
+        #snackbar {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--md-sys-color-inverse-surface);
+            color: var(--md-sys-color-inverse-on-surface);
+            border-radius: 8px;
+            padding: 14px 20px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 999;
+            transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            white-space: nowrap;
+        }
+
+        #snackbar.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        #snackbar .material-icons-round {
+            font-size: 20px;
+            color: var(--md-sys-color-primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--md-sys-color-on-surface-variant);
+            display: none;
+        }
+
+        .empty-state .material-icons-round {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 15px;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(var(--theme-accent-rgb), 0.3);
+            border-top-color: var(--md-sys-color-primary);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .spin-icon {
+            animation: spin 0.8s linear infinite;
+            display: inline-block;
+        }
+
+        .highlight {
+            background: rgba(var(--theme-accent-rgb), 0.25);
+            border-radius: 3px;
+        }
+
+        .skip-note {
+            font-size: 12px;
+            color: var(--md-sys-color-on-surface-variant);
+            margin-top: 10px;
+            display: none;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .skip-note .material-icons-round {
+            font-size: 15px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--md-sys-color-surface-container-high);
+            border-radius: 20px;
+            padding: 24px;
+            width: 100%;
+            max-width: 380px;
+            border: 1px solid var(--md-sys-color-outline-variant);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .modal-header .material-icons-round:first-child {
+            color: var(--md-sys-color-primary);
+            font-size: 20px;
+        }
+
+        .modal-header h2 {
+            flex: 1;
+            font-family: 'Google Sans Display', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--md-sys-color-on-surface);
+        }
+
+        .modal-body {
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .modal-input {
+            width: 100%;
+            background: var(--md-sys-color-surface-container-highest);
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: 12px;
+            color: var(--md-sys-color-on-surface);
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            padding: 13px 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .modal-input:focus {
+            border-color: var(--md-sys-color-primary);
+        }
+
+        .modal-input::placeholder {
+            color: var(--md-sys-color-on-surface-variant);
+            font-family: 'Google Sans', sans-serif;
+        }
+
+        .color-field-wrap {
+            display: flex;
+            align-items: center;
+            background: var(--md-sys-color-surface-container-highest);
+            border: 1px solid var(--md-sys-color-outline);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 8px;
+            transition: border-color 0.2s;
+        }
+
+        .color-field-wrap:focus-within {
+            border-color: var(--md-sys-color-primary);
+        }
+
+        .color-field-input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--md-sys-color-on-surface);
+            font-family: 'Roboto Mono', monospace;
+            font-size: 14px;
+            padding: 13px 14px;
+        }
+
+        .color-field-input::placeholder {
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        .color-field-divider {
+            width: 1px;
+            align-self: stretch;
+            margin: 8px 0;
+            background: var(--md-sys-color-outline-variant);
+        }
+
+        .color-field-swatch {
+            width: 46px;
+            height: 46px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .color-field-swatch:hover {
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .swatch-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.55);
+            display: block;
+            transition: background 0.15s;
+        }
+
+        .color-picker-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
+            border: none;
+            padding: 0;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .file-drop {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--md-sys-color-surface-container-highest);
+            border: 1px dashed var(--md-sys-color-outline);
+            border-radius: 12px;
+            padding: 12px 14px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .file-drop:hover {
+            border-color: var(--md-sys-color-primary);
+            background: var(--md-sys-color-surface-container-high);
+        }
+
+        .file-drop-preview {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: var(--md-sys-color-surface-container-high);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        .file-drop-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .file-drop-text {
+            font-size: 13px;
+            color: var(--md-sys-color-on-surface-variant);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .modal-hint {
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--md-sys-color-on-surface-variant);
+        }
+
+        .modal-hint code {
+            background: var(--md-sys-color-surface-container-highest);
+            border-radius: 4px;
+            padding: 1px 6px;
+            font-family: 'Roboto Mono', monospace;
+            font-size: 11px;
+            color: var(--md-sys-color-primary);
+        }
+    </style>
 </head>
+
 <body>
 
-<div class="top-bar">
-  <span class="material-icons-round">flag</span>
-  <div style="flex:1;">
-    <h1>FluxerBanners Moderation</h1>
-    <div class="sub">Banner Management</div>
-  </div>
-  <span class="badge" id="bannerCount">0 banners</span>
-  <button class="icon-btn top-bar-icon-btn" onclick="openThemeModal()" title="Theme" aria-label="Theme">
-    <span class="material-icons-round">palette</span>
-  </button>
-</div>
-
-<div class="modal-overlay" id="themeOverlay" onclick="closeThemeModalOnOverlay(event)">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <div class="modal-header">
-      <span class="material-icons-round">palette</span>
-      <h2>Theme</h2>
-      <button class="icon-btn" onclick="closeThemeModal()" title="Close">
-        <span class="material-icons-round">close</span>
-      </button>
-    </div>
-    <div class="modal-body">
-      <div class="field-label">Accent color</div>
-      <div class="color-field-wrap">
-        <input type="text" id="themeHexInput" class="color-field-input"
-          placeholder="#98064F" maxlength="7" autocomplete="off"
-          aria-label="Color value" oninput="onHexInput(this.value)">
-        <div class="color-field-divider"></div>
-        <button class="color-field-swatch" type="button" aria-label="Open color picker"
-          onclick="document.getElementById('themeColorPicker').click()">
-          <span class="swatch-dot" id="themeSwatchDot"></span>
-        </button>
-        <input type="color" id="themeColorPicker" class="color-picker-hidden"
-          value="#98064F" oninput="onPickerInput(this.value)">
-      </div>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-outlined" onclick="resetThemeDefault()">
-        <span class="material-icons-round">restart_alt</span>
-        Reset to Default
-      </button>
-      <button class="btn btn-filled" onclick="closeThemeModal()">
-        <span class="material-icons-round">check</span>
-        Close
-      </button>
-    </div>
-  </div>
-</div>
-
-<div class="modal-overlay" id="uploadOverlay" onclick="closeUploadModalOnOverlay(event)">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <div class="modal-header">
-      <span class="material-icons-round">upload</span>
-      <h2>Upload Banner</h2>
-      <button class="icon-btn" onclick="closeUploadModal()" title="Close">
-        <span class="material-icons-round">close</span>
-      </button>
-    </div>
-    <div class="modal-body">
-      <div class="field-group">
-        <div class="field-label">USERID</div>
-        <input type="text" id="uploadUsernameInput" class="modal-input"
-          placeholder="0000000000000000000" autocomplete="off" oninput="updateUploadButtonState()">
-      </div>
-      <div class="field-group">
-        <div class="field-label">Image file</div>
-        <div class="file-drop" onclick="document.getElementById('uploadFileInput').click()">
-          <div class="file-drop-preview" id="uploadFilePreview">
-            <span class="material-icons-round">image</span>
-          </div>
-          <div class="file-drop-text" id="uploadFileText">Click to choose an image</div>
+    <div class="top-bar">
+        <span class="material-icons-round">flag</span>
+        <div style="flex:1;">
+            <h1>FluxerBanners Moderation</h1>
+            <div class="sub">Banner Management</div>
         </div>
-        <input type="file" id="uploadFileInput" accept="image/*" class="color-picker-hidden"
-          onchange="onUploadFileChange(this.files[0])">
-      </div>
+        <span class="badge" id="bannerCount">0 banners</span>
+        <button class="icon-btn top-bar-icon-btn" onclick="openThemeModal()" title="Theme" aria-label="Theme">
+            <span class="material-icons-round">palette</span>
+        </button>
     </div>
-    <div class="modal-actions">
-      <button class="btn btn-outlined" onclick="closeUploadModal()">
-        <span class="material-icons-round">close</span>
-        Cancel
-      </button>
-      <button class="btn btn-filled" id="uploadSubmitBtn" onclick="uploadBanner()" disabled>
-        <span class="material-icons-round">cloud_upload</span>
-        Upload
-      </button>
+
+    <div class="modal-overlay" id="themeOverlay" onclick="closeThemeModalOnOverlay(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <span class="material-icons-round">palette</span>
+                <h2>Theme</h2>
+                <button class="icon-btn" onclick="closeThemeModal()" title="Close">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="field-label">Accent color</div>
+                <div class="color-field-wrap">
+                    <input type="text" id="themeHexInput" class="color-field-input" placeholder="#98064F" maxlength="7" autocomplete="off" aria-label="Color value" oninput="onHexInput(this.value)">
+                    <div class="color-field-divider"></div>
+                    <button class="color-field-swatch" type="button" aria-label="Open color picker" onclick="document.getElementById('themeColorPicker').click()">
+                        <span class="swatch-dot" id="themeSwatchDot"></span>
+                    </button>
+                    <input type="color" id="themeColorPicker" class="color-picker-hidden" value="#98064F" oninput="onPickerInput(this.value)">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outlined" onclick="resetThemeDefault()">
+                    <span class="material-icons-round">restart_alt</span>
+                    Reset to Default
+                </button>
+                <button class="btn btn-filled" onclick="closeThemeModal()">
+                    <span class="material-icons-round">check</span>
+                    Close
+                </button>
+            </div>
+        </div>
     </div>
-  </div>
-</div>
 
-<div class="modal-overlay" id="deleteOverlay" onclick="closeDeleteModalOnOverlay(event)">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <div class="modal-header">
-      <span class="material-icons-round" style="color: var(--md-sys-color-error);">delete</span>
-      <h2>Delete Banner</h2>
-      <button class="icon-btn" onclick="closeDeleteModal()" title="Close">
-        <span class="material-icons-round">close</span>
-      </button>
+    <div class="modal-overlay" id="uploadOverlay" onclick="closeUploadModalOnOverlay(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <span class="material-icons-round">upload</span>
+                <h2>Upload Banner</h2>
+                <button class="icon-btn" onclick="closeUploadModal()" title="Close">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="field-group">
+                    <div class="field-label">USERID</div>
+                    <input type="text" id="uploadUsernameInput" class="modal-input" placeholder="0000000000000000000" autocomplete="off" oninput="updateUploadButtonState()">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">Image file</div>
+                    <div class="file-drop" onclick="document.getElementById('uploadFileInput').click()">
+                        <div class="file-drop-preview" id="uploadFilePreview">
+                            <span class="material-icons-round">image</span>
+                        </div>
+                        <div class="file-drop-text" id="uploadFileText">Click to choose an image</div>
+                    </div>
+                    <input type="file" id="uploadFileInput" accept="image/*" class="color-picker-hidden" onchange="onUploadFileChange(this.files[0])">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outlined" onclick="closeUploadModal()">
+                    <span class="material-icons-round">close</span>
+                    Cancel
+                </button>
+                <button class="btn btn-filled" id="uploadSubmitBtn" onclick="uploadBanner()" disabled>
+                    <span class="material-icons-round">cloud_upload</span>
+                    Upload
+                </button>
+            </div>
+        </div>
     </div>
-    <div class="modal-body">
-      <p id="deleteModalText" style="font-size:14px; color:var(--md-sys-color-on-surface-variant); line-height:1.5;"></p>
+
+    <div class="modal-overlay" id="renameOverlay" onclick="closeRenameModalOnOverlay(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <span class="material-icons-round">edit</span>
+                <h2>Rename Banner</h2>
+                <button class="icon-btn" onclick="closeRenameModal()" title="Close">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="field-group">
+                    <div class="field-label">Current file</div>
+                    <div class="mono-line" id="renameCurrent"></div>
+                </div>
+                <div class="field-group">
+                    <div class="field-label">New USERID</div>
+                    <input type="text" id="renameInput" class="modal-input" placeholder="0000000000000000000" autocomplete="off" oninput="updateRenamePreview()" onkeydown="if(event.key==='Enter' && !document.getElementById('renameSubmitBtn').disabled) confirmRename()">
+                </div>
+                <div class="field-group">
+                    <div class="field-label">New file name</div>
+                    <div class="mono-line" id="renamePreview">-</div>
+                </div>
+                <p class="modal-hint">
+                    The file is renamed and its <code>banners.json</code> entry
+                </p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outlined" id="renameCancelBtn" onclick="closeRenameModal()">
+                    <span class="material-icons-round">close</span>
+                    Cancel
+                </button>
+                <button class="btn btn-filled" id="renameSubmitBtn" onclick="confirmRename()" disabled>
+                    <span class="material-icons-round">drive_file_rename_outline</span>
+                    Rename
+                </button>
+            </div>
+        </div>
     </div>
-    <div class="modal-actions">
-      <button class="btn btn-outlined" onclick="closeDeleteModal()">
-        <span class="material-icons-round">close</span>
-        Cancel
-      </button>
-      <button class="btn btn-danger" onclick="confirmDeleteBanner()">
-        <span class="material-icons-round">delete</span>
-        Delete
-      </button>
+
+    <div class="modal-overlay" id="deleteOverlay" onclick="closeDeleteModalOnOverlay(event)">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <span class="material-icons-round" style="color: var(--md-sys-color-error);">delete</span>
+                <h2>Delete Banner</h2>
+                <button class="icon-btn" onclick="closeDeleteModal()" title="Close">
+                    <span class="material-icons-round">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="deleteModalText" style="font-size:14px; color:var(--md-sys-color-on-surface-variant); line-height:1.5;"></p>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outlined" onclick="closeDeleteModal()">
+                    <span class="material-icons-round">close</span>
+                    Cancel
+                </button>
+                <button class="btn btn-danger" onclick="confirmDeleteBanner()">
+                    <span class="material-icons-round">delete</span>
+                    Delete
+                </button>
+            </div>
+        </div>
     </div>
-  </div>
-</div>
 
-<div class="layout">
+    <div class="layout">
 
-  <div class="card">
-    <div class="card-title">
-      <span class="material-icons-round">cloud_sync</span>
-      Scan Repository
+        <div class="card">
+            <div class="card-title">
+                <span class="material-icons-round">cloud_sync</span>
+                Scan Repository
+            </div>
+            <div class="url-row">
+                <div class="url-input-wrap">
+                    <span class="material-icons-round">link</span>
+                    <input class="field" id="apiUrlInput" type="text" value="https://api.github.com/repos/DPRS-SITES/BannerDatabase/contents/banners?ref=main" oninput="saveUrlToStorage()">
+                </div>
+                <div class="spinner" id="spinner"></div>
+                <button class="btn btn-filled" onclick="loadBanners()">
+                    <span class="material-icons-round">refresh</span>
+                    Scan Folder
+                </button>
+            </div>
+            <div class="skip-note" id="skipNote">
+                <span class="material-icons-round">info</span>
+                <span id="skipNoteText"></span>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">
+                <span class="material-icons-round">key</span>
+                Authentication
+            </div>
+            <div class="card-sub">
+                Needs a GitHub token with <code>Contents: Read and write</code> access to <code>DPRS-SITES/BannerDatabase</code>. Also milk go bur
+            </div>
+            <div class="url-row">
+                <div class="url-input-wrap">
+                    <span class="material-icons-round">lock</span>
+                    <input class="field" id="tokenInput" type="password" placeholder="GitHub access token" autocomplete="off" oninput="saveTokenToStorage()">
+                </div>
+                <button class="btn btn-filled" onclick="openUploadModal()">
+                    <span class="material-icons-round">upload</span>
+                    Upload Banner
+                </button>
+            </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <span class="material-icons-round">search</span>
+                    <input id="searchInput" type="text" placeholder="Search by User ID..." oninput="applySearch()">
+                </div>
+                <span class="count-label" id="filterCount"></span>
+            </div>
+        </div>
+
+        <!-- Banner List -->
+        <div id="bannerList"></div>
+        <div class="empty-state" id="emptyState">
+            <div class="material-icons-round">image_search</div>
+            <p id="emptyMsg">Scan the folder above to load banners.</p>
+        </div>
+
     </div>
-    <div class="url-row">
-      <div class="url-input-wrap">
-        <span class="material-icons-round">link</span>
-        <input class="field" id="apiUrlInput" type="text"
-          value="https://codeberg.org/api/v1/repos/DPRS/BannerDatabase/contents/banners?ref=main"
-          oninput="saveUrlToStorage()">
-      </div>
-      <div class="spinner" id="spinner"></div>
-      <button class="btn btn-filled" onclick="loadBanners()">
-        <span class="material-icons-round">refresh</span>
-        Scan Folder
-      </button>
+
+    <div id="snackbar">
+        <span class="material-icons-round">check_circle</span>
+        <span id="snackMsg">Done!</span>
     </div>
-    <div class="skip-note" id="skipNote">
-      <span class="material-icons-round">info</span>
-      <span id="skipNoteText"></span>
-    </div>
-  </div>
 
-  <div class="card">
-    <div class="card-title">
-      <span class="material-icons-round">key</span>
-      Authentication
-    </div>
-    <div class="url-row">
-      <div class="url-input-wrap">
-        <span class="material-icons-round">lock</span>
-        <input class="field" id="tokenInput" type="password"
-          placeholder="Codeberg auth token" autocomplete="off"
-          oninput="saveTokenToStorage()">
-      </div>
-      <button class="btn btn-filled" onclick="openUploadModal()">
-        <span class="material-icons-round">upload</span>
-        Upload Banner
-      </button>
-    </div>
-  </div>
+    <script>
+        const DEFAULT_THEME = '#98064F';
 
-  <div style="display:flex; flex-direction:column; gap:12px;">
-    <div class="toolbar">
-      <div class="search-wrap">
-        <span class="material-icons-round">search</span>
-        <input id="searchInput" type="text" placeholder="Search by User ID..." oninput="applySearch()">
-      </div>
-      <span class="count-label" id="filterCount"></span>
-    </div>
-  </div>
-
-  <!-- Banner List -->
-  <div id="bannerList"></div>
-  <div class="empty-state" id="emptyState">
-    <div class="material-icons-round">image_search</div>
-    <p id="emptyMsg">Scan the folder above to load banners.</p>
-  </div>
-
-</div>
-
-<div id="snackbar">
-  <span class="material-icons-round">check_circle</span>
-  <span id="snackMsg">Done!</span>
-</div>
-
-<script>
-const DEFAULT_THEME = '#98064F';
-
-function normalizeHex(input) {
-  if (!input) return null;
-  let v = input.trim();
-  if (v[0] !== '#') v = '#' + v;
-  const shortMatch = /^#([0-9a-f]{3})$/i.exec(v);
-  if (shortMatch) {
-    const c = shortMatch[1];
-    v = '#' + c[0]+c[0] + c[1]+c[1] + c[2]+c[2];
-  }
-  return /^#[0-9a-f]{6}$/i.test(v) ? v.toUpperCase() : null;
-}
-
-function hexToRgb(hex) {
-  const v = hex.replace('#', '');
-  return {
-    r: parseInt(v.substring(0,2), 16),
-    g: parseInt(v.substring(2,4), 16),
-    b: parseInt(v.substring(4,6), 16)
-  };
-}
-
-function hexToHsl(hex) {
-  let { r, g, b } = hexToRgb(hex);
-  r /= 255; g /= 255; b /= 255;
-  const max = Math.max(r,g,b), min = Math.min(r,g,b);
-  let h, s, l = (max + min) / 2;
-  if (max === min) { h = 0; s = 0; }
-  else {
-    const d = max - min;
-    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-    switch (max) {
-      case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-      case g: h = (b - r) / d + 2; break;
-      default: h = (r - g) / d + 4; break;
-    }
-    h *= 60;
-  }
-  return { h, s: s * 100, l: l * 100 };
-}
-
-function hslToHex(h, s, l) {
-  h = ((h % 360) + 360) % 360;
-  s = Math.max(0, Math.min(100, s)) / 100;
-  l = Math.max(0, Math.min(100, l)) / 100;
-  const c = (1 - Math.abs(2*l - 1)) * s;
-  const x = c * (1 - Math.abs((h/60) % 2 - 1));
-  const m = l - c/2;
-  let r=0, g=0, b=0;
-  if (h < 60)       { r=c; g=x; b=0; }
-  else if (h < 120) { r=x; g=c; b=0; }
-  else if (h < 180) { r=0; g=c; b=x; }
-  else if (h < 240) { r=0; g=x; b=c; }
-  else if (h < 300) { r=x; g=0; b=c; }
-  else              { r=c; g=0; b=x; }
-  const toHex = v => Math.round((v + m) * 255).toString(16).padStart(2, '0');
-  return '#' + toHex(r) + toHex(g) + toHex(b);
-}
-
-function applyTheme(hexInput, options) {
-  const opts = options || {};
-  const base = normalizeHex(hexInput);
-  if (!base) return false;
-
-  const { h, s } = hexToHsl(base);
-  const hue = isNaN(h) ? 0 : h;
-  const sat = Math.min(85, isNaN(s) ? 0 : s);
-  const secHue = (hue + 10) % 360;
-  const terHue = (hue + 130) % 360;
-  const root = document.documentElement.style;
-  const set = (name, value) => root.setProperty(name, value);
-
-  const primary = hslToHex(hue, Math.min(90, sat + 15), 80);
-  set('--md-sys-color-primary', primary);
-  set('--md-sys-color-on-primary', hslToHex(hue, sat, 20));
-  set('--md-sys-color-primary-container', base);
-  set('--md-sys-color-on-primary-container', hslToHex(hue, Math.min(90, sat + 10), 92));
-  set('--md-sys-color-secondary', hslToHex(secHue, Math.max(20, sat - 30), 80));
-  set('--md-sys-color-on-secondary', hslToHex(secHue, Math.max(20, sat - 25), 22));
-  set('--md-sys-color-secondary-container', hslToHex(secHue, Math.max(20, sat - 25), 30));
-  set('--md-sys-color-on-secondary-container', hslToHex(secHue, Math.max(30, sat - 15), 90));
-  set('--md-sys-color-tertiary', hslToHex(terHue, 45, 70));
-  set('--md-sys-color-on-tertiary', hslToHex(terHue, 40, 16));
-  set('--md-sys-color-tertiary-container', hslToHex(terHue, 35, 26));
-  set('--md-sys-color-on-tertiary-container', hslToHex(terHue, 45, 88));
-  set('--md-sys-color-background', hslToHex(hue, 22, 8));
-  set('--md-sys-color-on-background', hslToHex(hue, 22, 92));
-  set('--md-sys-color-surface', hslToHex(hue, 22, 8));
-  set('--md-sys-color-on-surface', hslToHex(hue, 22, 92));
-  set('--md-sys-color-surface-variant', hslToHex(hue, 12, 30));
-  set('--md-sys-color-on-surface-variant', hslToHex(hue, 14, 82));
-  set('--md-sys-color-outline', hslToHex(hue, 10, 60));
-  set('--md-sys-color-outline-variant', hslToHex(hue, 12, 30));
-  set('--md-sys-color-surface-container-lowest', hslToHex(hue, 20, 6));
-  set('--md-sys-color-surface-container-low', hslToHex(hue, 18, 11));
-  set('--md-sys-color-surface-container', hslToHex(hue, 16, 13));
-  set('--md-sys-color-surface-container-high', hslToHex(hue, 15, 17));
-  set('--md-sys-color-surface-container-highest', hslToHex(hue, 14, 21));
-  set('--md-sys-color-inverse-surface', hslToHex(hue, 22, 92));
-  set('--md-sys-color-inverse-on-surface', hslToHex(hue, 20, 20));
-  set('--md-sys-color-inverse-primary', base);
-
-  const rgb = hexToRgb(primary);
-  set('--theme-accent-rgb', `${rgb.r}, ${rgb.g}, ${rgb.b}`);
-
-  const hexField = document.getElementById('themeHexInput');
-  const picker = document.getElementById('themeColorPicker');
-  const dot = document.getElementById('themeSwatchDot');
-  if (hexField && document.activeElement !== hexField) hexField.value = base;
-  if (picker) picker.value = base;
-  if (dot) dot.style.background = base;
-
-  if (opts.save !== false) {
-    try { localStorage.setItem('theme', base); } catch (e) { console.warn('Could not save theme:', e); }
-  }
-  return true;
-}
-
-function onHexInput(value) {
-  applyTheme(value);
-}
-function onPickerInput(value) {
-  applyTheme(value);
-}
-function resetThemeDefault() {
-  applyTheme(DEFAULT_THEME);
-}
-function openThemeModal() {
-  document.getElementById('themeOverlay').classList.add('open');
-}
-function closeThemeModal() {
-  document.getElementById('themeOverlay').classList.remove('open');
-}
-function closeThemeModalOnOverlay(e) {
-  if (e.target.id === 'themeOverlay') closeThemeModal();
-}
-
-(function initTheme() {
-  let saved = null;
-  try { saved = localStorage.getItem('theme'); } catch (e) {}
-  applyTheme(saved || DEFAULT_THEME, { save: false });
-})();
-
-const REPO_OWNER = 'DPRS';
-const REPO_NAME  = 'BannerDatabase';
-const REPO_BRANCH = 'main';
-const CONTENTS_BASE = `https://codeberg.org/api/v1/repos/${REPO_OWNER}/${REPO_NAME}/contents/banners`;
-const JSON_CONTENTS_URL = `https://codeberg.org/api/v1/repos/${REPO_OWNER}/${REPO_NAME}/contents/banners.json`;
-
-const FILENAME_RE = /^(.+)\.([a-zA-Z0-9]+)$/;
-const USERNAME_RE = /^.+$/;
-
-let banners = [];
-let skippedCount = 0;
-let searchQuery = '';
-let snackTimer = null;
-let lazyObserver = null;
-let uploadSelectedFile = null;
-
-function setupLazyLoading() {
-  if (lazyObserver) lazyObserver.disconnect();
-  lazyObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      const img = entry.target;
-      if (entry.isIntersecting) {
-        if (img.dataset.src && img.getAttribute('src') !== img.dataset.src) {
-          img.src = img.dataset.src;
+        function normalizeHex(input) {
+            if (!input) return null;
+            let v = input.trim();
+            if (v[0] !== '#') v = '#' + v;
+            const shortMatch = /^#([0-9a-f]{3})$/i.exec(v);
+            if (shortMatch) {
+                const c = shortMatch[1];
+                v = '#' + c[0] + c[0] + c[1] + c[1] + c[2] + c[2];
+            }
+            return /^#[0-9a-f]{6}$/i.test(v) ? v.toUpperCase() : null;
         }
-      } else if (img.getAttribute('src')) {
 
-        img.removeAttribute('src');
-      }
-    });
-  }, { root: null, rootMargin: '400px 0px', threshold: 0 });
+        function hexToRgb(hex) {
+            const v = hex.replace('#', '');
+            return {
+                r: parseInt(v.substring(0, 2), 16),
+                g: parseInt(v.substring(2, 4), 16),
+                b: parseInt(v.substring(4, 6), 16)
+            };
+        }
 
-  document.querySelectorAll('.lazy-img').forEach(img => lazyObserver.observe(img));
-}
+        function hexToHsl(hex) {
+            let {
+                r,
+                g,
+                b
+            } = hexToRgb(hex);
+            r /= 255;
+            g /= 255;
+            b /= 255;
+            const max = Math.max(r, g, b),
+                min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+            if (max === min) {
+                h = 0;
+                s = 0;
+            } else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r:
+                        h = (g - b) / d + (g < b ? 6 : 0);
+                        break;
+                    case g:
+                        h = (b - r) / d + 2;
+                        break;
+                    default:
+                        h = (r - g) / d + 4;
+                        break;
+                }
+                h *= 60;
+            }
+            return {
+                h,
+                s: s * 100,
+                l: l * 100
+            };
+        }
 
-function rawUrl(filename) {
-  return `https://codeberg.org/${REPO_OWNER}/${REPO_NAME}/raw/branch/${REPO_BRANCH}/banners/${encodeURIComponent(filename)}`;
-}
-function srcUrl(filename) {
-  return `https://codeberg.org/${REPO_OWNER}/${REPO_NAME}/src/branch/${REPO_BRANCH}/banners/${encodeURIComponent(filename)}`;
-}
+        function hslToHex(h, s, l) {
+            h = ((h % 360) + 360) % 360;
+            s = Math.max(0, Math.min(100, s)) / 100;
+            l = Math.max(0, Math.min(100, l)) / 100;
+            const c = (1 - Math.abs(2 * l - 1)) * s;
+            const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+            const m = l - c / 2;
+            let r = 0,
+                g = 0,
+                b = 0;
+            if (h < 60) {
+                r = c;
+                g = x;
+                b = 0;
+            } else if (h < 120) {
+                r = x;
+                g = c;
+                b = 0;
+            } else if (h < 180) {
+                r = 0;
+                g = c;
+                b = x;
+            } else if (h < 240) {
+                r = 0;
+                g = x;
+                b = c;
+            } else if (h < 300) {
+                r = x;
+                g = 0;
+                b = c;
+            } else {
+                r = c;
+                g = 0;
+                b = x;
+            }
+            const toHex = v => Math.round((v + m) * 255).toString(16).padStart(2, '0');
+            return '#' + toHex(r) + toHex(g) + toHex(b);
+        }
 
-async function loadBanners() {
-  const apiUrl = document.getElementById('apiUrlInput').value.trim();
-  if (!apiUrl) { showSnack('Please enter the Codeberg API URL', 'error'); return; }
+        function applyTheme(hexInput, options) {
+            const opts = options || {};
+            const base = normalizeHex(hexInput);
+            if (!base) return false;
 
-  const spinner = document.getElementById('spinner');
-  spinner.style.display = 'block';
+            const {
+                h,
+                s
+            } = hexToHsl(base);
+            const hue = isNaN(h) ? 0 : h;
+            const sat = Math.min(85, isNaN(s) ? 0 : s);
+            const secHue = (hue + 10) % 360;
+            const terHue = (hue + 130) % 360;
+            const root = document.documentElement.style;
+            const set = (name, value) => root.setProperty(name, value);
 
-  try {
-    const res = await fetch(apiUrl, { headers: { 'Accept': 'application/json' } });
+            const primary = hslToHex(hue, Math.min(90, sat + 15), 80);
+            set('--md-sys-color-primary', primary);
+            set('--md-sys-color-on-primary', hslToHex(hue, sat, 20));
+            set('--md-sys-color-primary-container', base);
+            set('--md-sys-color-on-primary-container', hslToHex(hue, Math.min(90, sat + 10), 92));
+            set('--md-sys-color-secondary', hslToHex(secHue, Math.max(20, sat - 30), 80));
+            set('--md-sys-color-on-secondary', hslToHex(secHue, Math.max(20, sat - 25), 22));
+            set('--md-sys-color-secondary-container', hslToHex(secHue, Math.max(20, sat - 25), 30));
+            set('--md-sys-color-on-secondary-container', hslToHex(secHue, Math.max(30, sat - 15), 90));
+            set('--md-sys-color-tertiary', hslToHex(terHue, 45, 70));
+            set('--md-sys-color-on-tertiary', hslToHex(terHue, 40, 16));
+            set('--md-sys-color-tertiary-container', hslToHex(terHue, 35, 26));
+            set('--md-sys-color-on-tertiary-container', hslToHex(terHue, 45, 88));
+            set('--md-sys-color-background', hslToHex(hue, 22, 8));
+            set('--md-sys-color-on-background', hslToHex(hue, 22, 92));
+            set('--md-sys-color-surface', hslToHex(hue, 22, 8));
+            set('--md-sys-color-on-surface', hslToHex(hue, 22, 92));
+            set('--md-sys-color-surface-variant', hslToHex(hue, 12, 30));
+            set('--md-sys-color-on-surface-variant', hslToHex(hue, 14, 82));
+            set('--md-sys-color-outline', hslToHex(hue, 10, 60));
+            set('--md-sys-color-outline-variant', hslToHex(hue, 12, 30));
+            set('--md-sys-color-surface-container-lowest', hslToHex(hue, 20, 6));
+            set('--md-sys-color-surface-container-low', hslToHex(hue, 18, 11));
+            set('--md-sys-color-surface-container', hslToHex(hue, 16, 13));
+            set('--md-sys-color-surface-container-high', hslToHex(hue, 15, 17));
+            set('--md-sys-color-surface-container-highest', hslToHex(hue, 14, 21));
+            set('--md-sys-color-inverse-surface', hslToHex(hue, 22, 92));
+            set('--md-sys-color-inverse-on-surface', hslToHex(hue, 20, 20));
+            set('--md-sys-color-inverse-primary', base);
 
-    if (!res.ok) {
-      if (res.status === 403 || res.status === 429)
-        throw new Error('Rate-limited by the Codeberg API, try again in a moment');
-      if (res.status === 404)
-        throw new Error('Folder not found, check the repo, branch, and path');
-      throw new Error(`API error ${res.status}`);
-    }
+            const rgb = hexToRgb(primary);
+            set('--theme-accent-rgb', `${rgb.r}, ${rgb.g}, ${rgb.b}`);
 
-    const items = await res.json();
-    if (!Array.isArray(items)) throw new Error('Unexpected response, expected a directory listing array');
+            const hexField = document.getElementById('themeHexInput');
+            const picker = document.getElementById('themeColorPicker');
+            const dot = document.getElementById('themeSwatchDot');
+            if (hexField && document.activeElement !== hexField) hexField.value = base;
+            if (picker) picker.value = base;
+            if (dot) dot.style.background = base;
 
-    const files = items.filter(i => i.type === 'file');
-    skippedCount = 0;
+            if (opts.save !== false) {
+                try {
+                    localStorage.setItem('theme', base);
+                } catch (e) {
+                    console.warn('Could not save theme:', e);
+                }
+            }
+            return true;
+        }
 
-    banners = [];
-    files.forEach(f => {
-      const m = f.name.match(FILENAME_RE);
-      banners.push({
-        username: m ? m[1] : f.name,
-        filename: f.name,
-        ext: m ? m[2] : '',
-        size: f.size || 0,
-        sha: f.sha || ''
-      });
-    });
+        function onHexInput(value) {
+            applyTheme(value);
+        }
 
-    banners.sort((a, b) => a.username.localeCompare(b.username));
+        function onPickerInput(value) {
+            applyTheme(value);
+        }
 
-    renderAll();
-    showSnack(`Scanned folder, found ${banners.length} banner${banners.length === 1 ? '' : 's'}`);
+        function resetThemeDefault() {
+            applyTheme(DEFAULT_THEME);
+        }
 
-    const skipNote = document.getElementById('skipNote');
-    if (skippedCount > 0) {
-      document.getElementById('skipNoteText').textContent =
-        `${skippedCount} file${skippedCount === 1 ? '' : 's'} inside the folder didn't match the Username Requirements. So ${skippedCount === 1 ? 'it has' : 'they have'} been ignored.`;
-      skipNote.style.display = 'flex';
-    } else {
-      skipNote.style.display = 'none';
-    }
-  } catch (e) {
-    showSnack('Failed to scan: ' + e.message, 'error');
-    console.error(e);
-  } finally {
-    spinner.style.display = 'none';
-  }
-}
+        function openThemeModal() {
+            document.getElementById('themeOverlay').classList.add('open');
+        }
 
-function renderAll() {
-  const q = searchQuery.toLowerCase();
-  const list = document.getElementById('bannerList');
-  const empty = document.getElementById('emptyState');
-  list.innerHTML = '';
+        function closeThemeModal() {
+            document.getElementById('themeOverlay').classList.remove('open');
+        }
 
-  const filtered = banners.filter(b => !q || b.username.toLowerCase().includes(q));
+        function closeThemeModalOnOverlay(e) {
+            if (e.target.id === 'themeOverlay') closeThemeModal();
+        }
 
-  updateCounts(filtered.length);
+        (function initTheme() {
+            let saved = null;
+            try {
+                saved = localStorage.getItem('theme');
+            } catch (e) {}
+            applyTheme(saved || DEFAULT_THEME, {
+                save: false
+            });
+        })();
 
-  if (filtered.length === 0) {
-    empty.style.display = 'block';
-    document.getElementById('emptyMsg').textContent =
-      banners.length === 0
-        ? 'Scan the folder above to load banners.'
-        : 'No User IDs match your search.';
-    return;
-  }
+        const REPO_OWNER = 'DPRS-SITES';
+        const REPO_NAME = 'BannerDatabase';
+        const REPO_BRANCH = 'main';
+        const BANNERS_DIR = 'banners';
+        const JSON_PATH = 'banners.json';
 
-  empty.style.display = 'none';
-  filtered.forEach(banner => {
-    const realIdx = banners.indexOf(banner);
-    list.appendChild(buildCard(banner, realIdx));
-  });
-  setupLazyLoading();
-}
+        const API_ROOT = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}`;
+        const CONTENTS_BASE = `${API_ROOT}/contents/${BANNERS_DIR}`;
+        const JSON_CONTENTS_URL = `${API_ROOT}/contents/${JSON_PATH}`;
+        const DEFAULT_API_URL = `${CONTENTS_BASE}?ref=${REPO_BRANCH}`;
+        const RAW_BASE = `https://raw.githubusercontent.com/${REPO_OWNER}/${REPO_NAME}/${REPO_BRANCH}/${BANNERS_DIR}`;
+        const BLOB_BASE = `https://github.com/${REPO_OWNER}/${REPO_NAME}/blob/${REPO_BRANCH}/${BANNERS_DIR}`;
 
-function hl(text, q) {
-  if (!q || !text) return escHtml(text || '');
-  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-  return escHtml(text).replace(re, '<mark class="highlight">$1</mark>');
-}
-function escHtml(s) {
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-function fmtSize(bytes) {
-  if (!bytes) return '';
-  if (bytes < 1024) return bytes + ' B';
-  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-  return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
-}
+        const STORAGE_URL_KEY = 'gh_url';
+        const STORAGE_TOKEN_KEY = 'gh_token';
 
-function buildCard(banner, idx) {
-  const q = searchQuery.toLowerCase();
-  const card = document.createElement('div');
-  card.className = 'banner-card';
-  card.id = 'card-' + idx;
-  const thumb = rawUrl(banner.filename);
+        const FILENAME_RE = /^(.+)\.([a-zA-Z0-9]+)$/;
+        const NO_DOT_EXT_RE = /^(.+?)(png|jpe?g|gif|webp|avif|apng)$/i;
+        const USERNAME_RE = /^.+$/;
 
-  card.innerHTML = `
+        let banners = [];
+        let skippedCount = 0;
+        let searchQuery = '';
+        let snackTimer = null;
+        let lazyObserver = null;
+        let uploadSelectedFile = null;
+
+        function ghHeaders(token, extra) {
+            const h = Object.assign({
+                'Accept': 'application/vnd.github+json'
+            }, extra || {});
+            if (token) h['Authorization'] = `Bearer ${token}`;
+            return h;
+        }
+
+        function bust(url) {
+            return url + (url.includes('?') ? '&' : '?') + '_=' + Date.now();
+        }
+
+        async function ghError(res, fallback) {
+            let msg = '';
+            try {
+                const j = await res.json();
+                msg = (j && j.message) || '';
+            } catch (e) {}
+            if (res.status === 401) return 'GitHub rejected the token (bad credentials)';
+            if (res.status === 403 && /rate limit/i.test(msg)) {
+                return 'GitHub rate limit hit, try again in a hour';
+            }
+            if (res.status === 404) {
+                return `${msg || 'Not found'} (HTTP 404). If this was a write, check the token has Contents read & write access to ${REPO_OWNER}/${REPO_NAME}`;
+            }
+            return msg ? `${msg} (HTTP ${res.status})` : `${fallback} (HTTP ${res.status})`;
+        }
+
+        async function ghRequest(method, url, token, body, fallback) {
+            const opts = {
+                method,
+                headers: ghHeaders(token, body ? {
+                    'Content-Type': 'application/json'
+                } : null)
+            };
+            if (body) opts.body = JSON.stringify(body);
+            const res = await fetch(method === 'GET' ? bust(url) : url, opts);
+            if (!res.ok) throw new Error(await ghError(res, fallback || 'Request failed'));
+            return res.json();
+        }
+
+        function rawUrl(filename) {
+            return `${RAW_BASE}/${encodeURIComponent(filename)}`;
+        }
+
+        function srcUrl(filename) {
+            return `${BLOB_BASE}/${encodeURIComponent(filename)}`;
+        }
+
+        function filenameFromUrl(url) {
+            if (typeof url !== 'string') return null;
+            const last = url.split('?')[0].split('/').pop();
+            try {
+                return decodeURIComponent(last);
+            } catch (e) {
+                return last;
+            }
+        }
+
+        function buildJsonMap(data) {
+            const map = {};
+            Object.keys(data).forEach(k => {
+                const f = filenameFromUrl(data[k]);
+                if (f && !(f in map)) map[f] = k;
+            });
+            return map;
+        }
+
+        function setupLazyLoading() {
+            if (lazyObserver) lazyObserver.disconnect();
+            lazyObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const img = entry.target;
+                    if (entry.isIntersecting) {
+                        if (img.dataset.src && img.getAttribute('src') !== img.dataset.src) {
+                            img.src = img.dataset.src;
+                        }
+                    } else if (img.getAttribute('src')) {
+                        img.removeAttribute('src');
+                    }
+                });
+            }, {
+                root: null,
+                rootMargin: '400px 0px',
+                threshold: 0
+            });
+
+            document.querySelectorAll('.lazy-img').forEach(img => lazyObserver.observe(img));
+        }
+
+        async function loadBanners() {
+            const apiUrl = document.getElementById('apiUrlInput').value.trim();
+            if (!apiUrl) {
+                showSnack('Please enter the GitHub API URL', 'error');
+                return;
+            }
+
+            const spinner = document.getElementById('spinner');
+            spinner.style.display = 'block';
+
+            try {
+                const token = getToken();
+                let res = await fetch(bust(apiUrl), {
+                    headers: ghHeaders(token)
+                });
+
+                if (res.status === 401 && token) {
+                    res = await fetch(bust(apiUrl), {
+                        headers: ghHeaders('')
+                    });
+                }
+
+                if (!res.ok) {
+                    if (res.status === 404) throw new Error('Folder not found, check the repo, branch, and path');
+                    throw new Error(await ghError(res, 'API error'));
+                }
+
+                const items = await res.json();
+                if (!Array.isArray(items)) throw new Error('Unexpected response, expected a directory listing array');
+
+                if (items.length >= 1000) {
+                    console.warn('GitHub contents API caps directory listings at 1000 files, some banners may be missing');
+                }
+
+                const files = items.filter(i => i.type === 'file');
+                skippedCount = 0;
+
+                let jsonMap = {};
+                try {
+                    const {
+                        data
+                    } = await fetchBannersJson(token);
+                    jsonMap = buildJsonMap(data);
+                } catch (e) {
+                    console.warn('Could not read banners.json while scanning:', e);
+                }
+
+                banners = [];
+                files.forEach(f => {
+                    const m = f.name.match(FILENAME_RE);
+                    let ext = m ? m[2] : '';
+                    if (!m) {
+                        const g = f.name.match(NO_DOT_EXT_RE);
+                        if (g) ext = g[2].toLowerCase();
+                    }
+                    banners.push({
+                        username: m ? m[1] : f.name,
+                        filename: f.name,
+                        ext,
+                        size: f.size || 0,
+                        sha: f.sha || '',
+                        jsonId: jsonMap[f.name] || ''
+                    });
+                });
+
+                banners.sort((a, b) => a.username.localeCompare(b.username));
+
+                renderAll();
+                showSnack(`Scanned folder, found ${banners.length} banner${banners.length === 1 ? '' : 's'}`);
+
+                const skipNote = document.getElementById('skipNote');
+                if (skippedCount > 0) {
+                    document.getElementById('skipNoteText').textContent =
+                        `${skippedCount} file${skippedCount === 1 ? '' : 's'} inside the folder didn't match the Username Requirements. So ${skippedCount === 1 ? 'it has' : 'they have'} been ignored.`;
+                    skipNote.style.display = 'flex';
+                } else {
+                    skipNote.style.display = 'none';
+                }
+            } catch (e) {
+                showSnack('Failed to scan: ' + e.message, 'error');
+                console.error(e);
+            } finally {
+                spinner.style.display = 'none';
+            }
+        }
+
+        function renderAll() {
+            const q = searchQuery.toLowerCase();
+            const list = document.getElementById('bannerList');
+            const empty = document.getElementById('emptyState');
+            list.innerHTML = '';
+
+            const filtered = banners.filter(b =>
+                !q || b.username.toLowerCase().includes(q) || (b.jsonId || '').toLowerCase().includes(q)
+            );
+
+            updateCounts(filtered.length);
+
+            if (filtered.length === 0) {
+                empty.style.display = 'block';
+                document.getElementById('emptyMsg').textContent =
+                    banners.length === 0 ?
+                    'Scan the folder above to load banners.' :
+                    'No User IDs match your search.';
+                return;
+            }
+
+            empty.style.display = 'none';
+            filtered.forEach(banner => {
+                const realIdx = banners.indexOf(banner);
+                list.appendChild(buildCard(banner, realIdx));
+            });
+            setupLazyLoading();
+        }
+
+        function hl(text, q) {
+            if (!q || !text) return escHtml(text || '');
+            const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+            return escHtml(text).replace(re, '<mark class="highlight">$1</mark>');
+        }
+
+        function escHtml(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function fmtSize(bytes) {
+            if (!bytes) return '';
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function buildCard(banner, idx) {
+            const q = searchQuery.toLowerCase();
+            const card = document.createElement('div');
+            card.className = 'banner-card';
+            card.id = 'card-' + idx;
+            const thumb = rawUrl(banner.filename);
+
+            card.innerHTML = `
     <div class="banner-header" onclick="toggleCard(${idx})">
       <div class="banner-thumb" id="thumbwrap-${idx}">
         <img class="lazy-img" data-src="${thumb}" onerror="thumbFailed(${idx})">
@@ -1116,6 +1552,9 @@ function buildCard(banner, idx) {
       <div class="banner-actions" onclick="event.stopPropagation()">
         <button class="icon-btn" title="Copy raw image link" onclick="copyLink('${escJs(thumb)}')">
           <span class="material-icons-round">content_copy</span>
+        </button>
+        <button class="icon-btn" title="Rename banner" onclick="openRenameModal(${idx})">
+          <span class="material-icons-round">edit</span>
         </button>
         <button class="icon-btn delete" title="Delete banner" onclick="openDeleteModal(${idx})">
           <span class="material-icons-round">delete</span>
@@ -1140,447 +1579,620 @@ function buildCard(banner, idx) {
           <span class="material-icons-round">visibility</span>
           Open image
         </a>
+        <a class="link-chip" href="#" onclick="openRenameModal(${idx}); return false;">
+          <span class="material-icons-round">edit</span>
+          Rename
+        </a>
       </div>
     </div>
   `;
-  return card;
-}
-
-function thumbFailed(idx) {
-  const wrap = document.getElementById('thumbwrap-' + idx);
-  if (wrap) wrap.innerHTML = '<span class="material-icons-round">broken_image</span>';
-}
-function fullPreviewFailed(idx) {
-  const wrap = document.getElementById('previewwrap-' + idx);
-  if (wrap) wrap.innerHTML = '<div class="preview-error"><span class="material-icons-round">broken_image</span>Couldn\'t load this image</div>';
-}
-
-function toggleCard(idx) {
-  const body  = document.getElementById('body-' + idx);
-  const arrow = document.getElementById('arrow-' + idx);
-  const card  = document.getElementById('card-' + idx);
-  const isOpen = body.classList.contains('open');
-  body.classList.toggle('open', !isOpen);
-  arrow.classList.toggle('open', !isOpen);
-  card.classList.toggle('editing', !isOpen);
-}
-
-function applySearch() {
-  searchQuery = document.getElementById('searchInput').value;
-  renderAll();
-}
-
-function updateCounts(filtered) {
-  const total = banners.length;
-  document.getElementById('bannerCount').textContent = total === 1 ? '1 banner' : total + ' banners';
-  const fc = document.getElementById('filterCount');
-  if (searchQuery && filtered !== total) {
-    fc.textContent = `Showing ${filtered} of ${total}`;
-  } else {
-    fc.textContent = total > 0 ? `${total} banners loaded` : '';
-  }
-}
-
-function escJs(s) { return s.replace(/'/g, "\\'"); }
-
-async function copyLink(url) {
-  try {
-    await navigator.clipboard.writeText(url);
-    showSnack('Link copied to clipboard!');
-  } catch {
-    const ta = document.createElement('textarea');
-    ta.value = url;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    showSnack('Link copied to clipboard!');
-  }
-}
-
-function showSnack(msg, type) {
-  const snack = document.getElementById('snackbar');
-  const icon  = snack.querySelector('.material-icons-round');
-  document.getElementById('snackMsg').textContent = msg;
-  icon.textContent = type === 'error' ? 'error' : 'check_circle';
-  icon.style.color = type === 'error'
-    ? 'var(--md-sys-color-error)'
-    : 'var(--md-sys-color-primary)';
-  snack.classList.add('show');
-  clearTimeout(snackTimer);
-  snackTimer = setTimeout(() => snack.classList.remove('show'), 3000);
-}
-
-function saveUrlToStorage() {
-  try {
-    localStorage.setItem('url', document.getElementById('apiUrlInput').value);
-  } catch (e) {
-
-    console.warn('Could not save URL to localStorage:', e);
-  }
-}
-
-function restoreUrlFromStorage() {
-  try {
-    const saved = localStorage.getItem('url');
-    if (saved) document.getElementById('apiUrlInput').value = saved;
-  } catch (e) {
-    console.warn('Could not read URL from localStorage:', e);
-  }
-}
-
-function saveTokenToStorage() {
-  try {
-    localStorage.setItem('token', document.getElementById('tokenInput').value);
-  } catch (e) {
-    console.warn('Could not save token to localStorage:', e);
-  }
-}
-
-function restoreTokenFromStorage() {
-  try {
-    const saved = localStorage.getItem('token');
-    if (saved) document.getElementById('tokenInput').value = saved;
-  } catch (e) {
-    console.warn('Could not read token from localStorage:', e);
-  }
-}
-
-function getToken() {
-  return document.getElementById('tokenInput').value.trim();
-}
-
-function openUploadModal() {
-  document.getElementById('uploadOverlay').classList.add('open');
-}
-function closeUploadModal() {
-  document.getElementById('uploadOverlay').classList.remove('open');
-  resetUploadForm();
-}
-function closeUploadModalOnOverlay(e) {
-  if (e.target.id === 'uploadOverlay') closeUploadModal();
-}
-
-function onUploadFileChange(file) {
-  uploadSelectedFile = file || null;
-  const preview = document.getElementById('uploadFilePreview');
-  const text = document.getElementById('uploadFileText');
-
-  if (file) {
-    text.textContent = file.name;
-    const reader = new FileReader();
-    reader.onload = () => {
-      preview.innerHTML = `<img src="${reader.result}" alt="">`;
-    };
-    reader.readAsDataURL(file);
-  } else {
-    text.textContent = 'Click to choose an image';
-    preview.innerHTML = '<span class="material-icons-round">image</span>';
-  }
-  updateUploadButtonState();
-}
-
-function updateUploadButtonState() {
-  const username = document.getElementById('uploadUsernameInput').value.trim();
-  const valid = USERNAME_RE.test(username) && !!uploadSelectedFile;
-  document.getElementById('uploadSubmitBtn').disabled = !valid;
-}
-
-function resetUploadForm() {
-  document.getElementById('uploadUsernameInput').value = '';
-  document.getElementById('uploadFileInput').value = '';
-  uploadSelectedFile = null;
-  document.getElementById('uploadFileText').textContent = 'Click to choose an image';
-  document.getElementById('uploadFilePreview').innerHTML = '<span class="material-icons-round">image</span>';
-  updateUploadButtonState();
-}
-
-function fileToBase64(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result;
-      const idx = result.indexOf(',');
-      resolve(idx >= 0 ? result.slice(idx + 1) : result);
-    };
-    reader.onerror = () => reject(new Error("Could not read the selected file"));
-    reader.readAsDataURL(file);
-  });
-}
-
-function extensionFromFile(file) {
-  const nameMatch = /\.([a-zA-Z0-9]+)$/.exec(file.name || '');
-  if (nameMatch) return nameMatch[1].toLowerCase();
-  const mimeMap = {
-    'image/png': 'png',
-    'image/jpeg': 'jpg',
-    'image/gif': 'gif',
-    'image/webp': 'webp',
-    'image/apng': 'apng',
-    'image/avif': 'avif',
-    'image/svg+xml': 'svg'
-  };
-  return mimeMap[file.type] || null;
-}
-
-async function getFileSha(filename) {
-  const token = getToken();
-  const headers = token ? { 'Authorization': `token ${token}` } : {};
-  const res = await fetch(`${CONTENTS_BASE}/${encodeURIComponent(filename)}?ref=${REPO_BRANCH}`, { headers });
-  if (res.status === 404) return null;
-  if (!res.ok) throw new Error(`Couldn't check the existing file (HTTP ${res.status})`);
-  const json = await res.json();
-  return json.sha || null;
-}
-
-function base64EncodeUtf8(str) {
-  return btoa(unescape(encodeURIComponent(str)));
-}
-function base64DecodeUtf8(b64) {
-  return decodeURIComponent(escape(atob(b64.replace(/\s/g, ''))));
-}
-
-async function fetchBannersJson(token) {
-  const headers = token ? { 'Authorization': `token ${token}` } : {};
-  const res = await fetch(`${JSON_CONTENTS_URL}?ref=${REPO_BRANCH}`, { headers });
-
-  if (res.status === 404) {
-    return { data: {}, sha: null };
-  }
-  if (!res.ok) {
-    const errJson = await res.json().catch(() => null);
-    throw new Error((errJson && errJson.message) || `Couldn't read banners.json (HTTP ${res.status})`);
-  }
-
-  const json = await res.json();
-  let data = {};
-  try {
-    data = JSON.parse(base64DecodeUtf8(json.content || ''));
-  } catch (e) {
-    throw new Error('banners.json contains invalid JSON');
-  }
-  return { data, sha: json.sha || null };
-}
-
-async function writeBannersJson(data, sha, token, message) {
-  const res = await fetch(JSON_CONTENTS_URL, {
-    method: sha ? 'PUT' : 'POST',
-    headers: {
-      'Authorization': `token ${token}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({
-      content: base64EncodeUtf8(JSON.stringify(data, null, 2)),
-      message: message,
-      branch: REPO_BRANCH,
-      ...(sha ? { sha } : {})
-    })
-  });
-
-  if (!res.ok) {
-    const errJson = await res.json().catch(() => null);
-    throw new Error((errJson && errJson.message) || `Couldn't update banners.json (HTTP ${res.status})`);
-  }
-}
-
-async function addToBannersJson(username, url, token) {
-  const { data, sha } = await fetchBannersJson(token);
-  data[username] = url;
-  await writeBannersJson(data, sha, token, `Add ${username} to banners.json`);
-}
-
-async function removeFromBannersJson(username, token) {
-  const { data, sha } = await fetchBannersJson(token);
-  if (!(username in data)) return;
-  delete data[username];
-  await writeBannersJson(data, sha, token, `Remove ${username} from banners.json`);
-}
-
-async function uploadBanner() {
-  const token = getToken();
-  const username = document.getElementById('uploadUsernameInput').value.trim();
-  const file = uploadSelectedFile;
-
-  if (!token) { showSnack('Enter your Codeberg auth token first', 'error'); return; }
-  if (!USERNAME_RE.test(username)) { showSnack('Enter a USERID', 'error'); return; }
-  if (!file) { showSnack('Choose an image file to upload', 'error'); return; }
-
-  const ext = extensionFromFile(file);
-  if (!ext) { showSnack("Couldn't determine the file's extension", 'error'); return; }
-
-  const targetFilename = `${username}.${ext}`;
-  const submitBtn = document.getElementById('uploadSubmitBtn');
-  const submitIcon = submitBtn.querySelector('.material-icons-round');
-  submitBtn.disabled = true;
-  submitIcon.classList.add('spin-icon');
-  submitIcon.textContent = 'autorenew';
-
-  try {
-    const base64 = await fileToBase64(file);
-    const targetSha = await getFileSha(targetFilename);
-
-    const putRes = await fetch(`${CONTENTS_BASE}/${encodeURIComponent(targetFilename)}`, {
-      method: targetSha ? 'PUT' : 'POST',
-      headers: {
-        'Authorization': `token ${token}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        content: base64,
-        message: `Upload banner for ${username}`,
-        branch: REPO_BRANCH,
-        ...(targetSha ? { sha: targetSha } : {})
-      })
-    });
-
-    if (!putRes.ok) {
-      const errJson = await putRes.json().catch(() => null);
-      throw new Error((errJson && errJson.message) || `Upload failed (HTTP ${putRes.status})`);
-    }
-
-    const existing = banners.find(b => b.username === username);
-    if (existing && existing.filename !== targetFilename) {
-      try {
-        const oldSha = existing.sha || await getFileSha(existing.filename);
-        if (oldSha) {
-          await fetch(`${CONTENTS_BASE}/${encodeURIComponent(existing.filename)}`, {
-            method: 'DELETE',
-            headers: {
-              'Authorization': `token ${token}`,
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              message: `Remove old banner file for ${username}`,
-              sha: oldSha,
-              branch: REPO_BRANCH
-            })
-          });
+            return card;
         }
-      } catch (cleanupErr) {
-        console.warn('Old banner file could not be removed automatically:', cleanupErr);
-      }
-    }
 
-    let jsonSynced = true;
-    try {
-      await addToBannersJson(username, rawUrl(targetFilename), token);
-    } catch (jsonErr) {
-      jsonSynced = false;
-      console.error('banners.json sync failed after upload:', jsonErr);
-    }
+        function thumbFailed(idx) {
+            const wrap = document.getElementById('thumbwrap-' + idx);
+            if (wrap) wrap.innerHTML = '<span class="material-icons-round">broken_image</span>';
+        }
 
-    if (jsonSynced) {
-      showSnack(`Uploaded banner for ${username} and synced banners.json`);
-    } else {
-      showSnack(`Uploaded banner for ${username}, but banners.json sync failed, update it manually`, 'error');
-    }
-    closeUploadModal();
-    await loadBanners();
-  } catch (e) {
-    showSnack('Upload failed: ' + e.message, 'error');
-    console.error(e);
-  } finally {
-    submitIcon.classList.remove('spin-icon');
-    submitIcon.textContent = 'cloud_upload';
-    updateUploadButtonState();
-  }
-}
+        function fullPreviewFailed(idx) {
+            const wrap = document.getElementById('previewwrap-' + idx);
+            if (wrap) wrap.innerHTML = '<div class="preview-error"><span class="material-icons-round">broken_image</span>Couldn\'t load this image</div>';
+        }
 
-let pendingDeleteIdx = null;
+        function toggleCard(idx) {
+            const body = document.getElementById('body-' + idx);
+            const arrow = document.getElementById('arrow-' + idx);
+            const card = document.getElementById('card-' + idx);
+            const isOpen = body.classList.contains('open');
+            body.classList.toggle('open', !isOpen);
+            arrow.classList.toggle('open', !isOpen);
+            card.classList.toggle('editing', !isOpen);
+        }
 
-function openDeleteModal(idx) {
-  const banner = banners[idx];
-  if (!banner) return;
-  pendingDeleteIdx = idx;
-  document.getElementById('deleteModalText').textContent =
-    `Delete the banner for ${banner.username}? This permanently removes it from the repository.`;
-  document.getElementById('deleteOverlay').classList.add('open');
-}
-function closeDeleteModal() {
-  document.getElementById('deleteOverlay').classList.remove('open');
-  pendingDeleteIdx = null;
-}
-function closeDeleteModalOnOverlay(e) {
-  if (e.target.id === 'deleteOverlay') closeDeleteModal();
-}
-async function confirmDeleteBanner() {
-  if (pendingDeleteIdx === null) return;
-  const idx = pendingDeleteIdx;
+        function applySearch() {
+            searchQuery = document.getElementById('searchInput').value;
+            renderAll();
+        }
 
-  const deleteBtn = document.querySelector('#deleteOverlay .btn-danger');
-  const cancelBtn = document.querySelector('#deleteOverlay .btn-outlined');
-  const deleteIcon = deleteBtn.querySelector('.material-icons-round');
+        function updateCounts(filtered) {
+            const total = banners.length;
+            document.getElementById('bannerCount').textContent = total === 1 ? '1 banner' : total + ' banners';
+            const fc = document.getElementById('filterCount');
+            if (searchQuery && filtered !== total) {
+                fc.textContent = `Showing ${filtered} of ${total}`;
+            } else {
+                fc.textContent = total > 0 ? `${total} banners loaded` : '';
+            }
+        }
 
-  deleteBtn.disabled = true;
-  cancelBtn.disabled = true;
-  deleteIcon.classList.add('spin-icon');
-  deleteIcon.textContent = 'autorenew';
+        function escJs(s) {
+            return s.replace(/'/g, "\\'");
+        }
 
-  const success = await deleteBanner(idx);
+        async function copyLink(url) {
+            try {
+                await navigator.clipboard.writeText(url);
+                showSnack('Link copied to clipboard!');
+            } catch {
+                const ta = document.createElement('textarea');
+                ta.value = url;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showSnack('Link copied to clipboard!');
+            }
+        }
 
-  deleteBtn.disabled = false;
-  cancelBtn.disabled = false;
-  deleteIcon.classList.remove('spin-icon');
-  deleteIcon.textContent = 'delete';
+        function showSnack(msg, type) {
+            const snack = document.getElementById('snackbar');
+            const icon = snack.querySelector('.material-icons-round');
+            document.getElementById('snackMsg').textContent = msg;
+            icon.textContent = type === 'error' ? 'error' : 'check_circle';
+            icon.style.color = type === 'error' ?
+                'var(--md-sys-color-error)' :
+                'var(--md-sys-color-primary)';
+            snack.classList.add('show');
+            clearTimeout(snackTimer);
+            snackTimer = setTimeout(() => snack.classList.remove('show'), type === 'error' ? 6000 : 3000);
+        }
 
-  if (success) closeDeleteModal();
-}
+        function saveUrlToStorage() {
+            try {
+                localStorage.setItem(STORAGE_URL_KEY, document.getElementById('apiUrlInput').value);
+            } catch (e) {
+                console.warn('Could not save URL to localStorage:', e);
+            }
+        }
 
-async function deleteBanner(idx) {
-  const banner = banners[idx];
-  if (!banner) return false;
+        function restoreUrlFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_URL_KEY);
+                if (saved && saved.includes('api.github.com')) {
+                    document.getElementById('apiUrlInput').value = saved;
+                }
+            } catch (e) {
+                console.warn('Could not read URL from localStorage:', e);
+            }
+        }
 
-  const token = getToken();
-  if (!token) { showSnack('Enter your Codeberg auth token first', 'error'); return false; }
+        function saveTokenToStorage() {
+            try {
+                localStorage.setItem(STORAGE_TOKEN_KEY, document.getElementById('tokenInput').value);
+            } catch (e) {
+                console.warn('Could not save token to localStorage:', e);
+            }
+        }
 
-  try {
-    const sha = banner.sha || await getFileSha(banner.filename);
-    if (!sha) throw new Error('Could not find that file in the repository');
+        function restoreTokenFromStorage() {
+            try {
+                const saved = localStorage.getItem(STORAGE_TOKEN_KEY);
+                if (saved) document.getElementById('tokenInput').value = saved;
+            } catch (e) {
+                console.warn('Could not read token from localStorage:', e);
+            }
+        }
 
-    const res = await fetch(`${CONTENTS_BASE}/${encodeURIComponent(banner.filename)}`, {
-      method: 'DELETE',
-      headers: {
-        'Authorization': `token ${token}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        message: `Delete banner for ${banner.username}`,
-        sha: sha,
-        branch: REPO_BRANCH
-      })
-    });
+        function getToken() {
+            return document.getElementById('tokenInput').value.trim();
+        }
 
-    if (!res.ok) {
-      const errJson = await res.json().catch(() => null);
-      throw new Error((errJson && errJson.message) || `Delete failed (HTTP ${res.status})`);
-    }
+        function openUploadModal() {
+            document.getElementById('uploadOverlay').classList.add('open');
+        }
 
-    let jsonSynced = true;
-    try {
-      await removeFromBannersJson(banner.username, token);
-    } catch (jsonErr) {
-      jsonSynced = false;
-      console.error('banners.json sync failed after delete:', jsonErr);
-    }
+        function closeUploadModal() {
+            document.getElementById('uploadOverlay').classList.remove('open');
+            resetUploadForm();
+        }
 
-    if (jsonSynced) {
-      showSnack(`Deleted banner for ${banner.username} and synced banners.json`);
-    } else {
-      showSnack(`Deleted banner for ${banner.username}, but banners.json sync failed, update it manually`, 'error');
-    }
-    await loadBanners();
-    return true;
-  } catch (e) {
-    showSnack('Delete failed: ' + e.message, 'error');
-    console.error(e);
-    return false;
-  }
-}
+        function closeUploadModalOnOverlay(e) {
+            if (e.target.id === 'uploadOverlay') closeUploadModal();
+        }
 
-restoreUrlFromStorage();
-restoreTokenFromStorage();
-setTimeout(loadBanners, 1000);
-</script>
+        function onUploadFileChange(file) {
+            uploadSelectedFile = file || null;
+            const preview = document.getElementById('uploadFilePreview');
+            const text = document.getElementById('uploadFileText');
+
+            if (file) {
+                text.textContent = file.name;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    preview.innerHTML = `<img src="${reader.result}" alt="">`;
+                };
+                reader.readAsDataURL(file);
+            } else {
+                text.textContent = 'Click to choose an image';
+                preview.innerHTML = '<span class="material-icons-round">image</span>';
+            }
+            updateUploadButtonState();
+        }
+
+        function updateUploadButtonState() {
+            const username = document.getElementById('uploadUsernameInput').value.trim();
+            const valid = USERNAME_RE.test(username) && !/[\\/]/.test(username) && !!uploadSelectedFile;
+            document.getElementById('uploadSubmitBtn').disabled = !valid;
+        }
+
+        function resetUploadForm() {
+            document.getElementById('uploadUsernameInput').value = '';
+            document.getElementById('uploadFileInput').value = '';
+            uploadSelectedFile = null;
+            document.getElementById('uploadFileText').textContent = 'Click to choose an image';
+            document.getElementById('uploadFilePreview').innerHTML = '<span class="material-icons-round">image</span>';
+            updateUploadButtonState();
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const result = reader.result;
+                    const idx = result.indexOf(',');
+                    resolve(idx >= 0 ? result.slice(idx + 1) : result);
+                };
+                reader.onerror = () => reject(new Error("Could not read the selected file"));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function extensionFromFile(file) {
+            const nameMatch = /\.([a-zA-Z0-9]+)$/.exec(file.name || '');
+            if (nameMatch) return nameMatch[1].toLowerCase();
+            const mimeMap = {
+                'image/png': 'png',
+                'image/jpeg': 'jpg',
+                'image/gif': 'gif',
+                'image/webp': 'webp',
+                'image/apng': 'apng',
+                'image/avif': 'avif',
+                'image/svg+xml': 'svg'
+            };
+            return mimeMap[file.type] || null;
+        }
+
+        async function getFileSha(filename) {
+            const token = getToken();
+            const res = await fetch(bust(`${CONTENTS_BASE}/${encodeURIComponent(filename)}?ref=${REPO_BRANCH}`), {
+                headers: ghHeaders(token)
+            });
+            if (res.status === 404) return null;
+            if (!res.ok) throw new Error(await ghError(res, "Couldn't check the existing file"));
+            const json = await res.json();
+            return json.sha || null;
+        }
+
+        function base64EncodeUtf8(str) {
+            return btoa(unescape(encodeURIComponent(str)));
+        }
+
+        function base64DecodeUtf8(b64) {
+            return decodeURIComponent(escape(atob(b64.replace(/\s/g, ''))));
+        }
+
+        async function fetchBannersJson(token) {
+            const res = await fetch(bust(`${JSON_CONTENTS_URL}?ref=${REPO_BRANCH}`), {
+                headers: ghHeaders(token)
+            });
+
+            if (res.status === 404) {
+                return {
+                    data: {},
+                    sha: null
+                };
+            }
+            if (!res.ok) throw new Error(await ghError(res, `Couldn't read ${JSON_PATH}`));
+
+            const json = await res.json();
+            let data = {};
+            try {
+                data = JSON.parse(base64DecodeUtf8(json.content || ''));
+            } catch (e) {
+                throw new Error(`${JSON_PATH} contains invalid JSON`);
+            }
+            return {
+                data,
+                sha: json.sha || null
+            };
+        }
+
+        async function writeBannersJson(data, sha, token, message) {
+            await ghRequest('PUT', JSON_CONTENTS_URL, token, {
+                content: base64EncodeUtf8(JSON.stringify(data, null, 2)),
+                message: message,
+                branch: REPO_BRANCH,
+                ...(sha ? {
+                    sha
+                } : {})
+            }, `Couldn't update ${JSON_PATH}`);
+        }
+
+        async function addToBannersJson(username, url, token) {
+            const {
+                data,
+                sha
+            } = await fetchBannersJson(token);
+            data[username] = url;
+            await writeBannersJson(data, sha, token, `Add ${username} to ${JSON_PATH}`);
+        }
+
+        async function removeFromBannersJson(filename, token) {
+            const {
+                data,
+                sha
+            } = await fetchBannersJson(token);
+            const keys = Object.keys(data).filter(k => filenameFromUrl(data[k]) === filename);
+            if (keys.length === 0) return;
+            keys.forEach(k => delete data[k]);
+            await writeBannersJson(data, sha, token, `Remove ${keys.join(', ')} from ${JSON_PATH}`);
+        }
+
+        async function uploadBanner() {
+            const token = getToken();
+            const username = document.getElementById('uploadUsernameInput').value.trim();
+            const file = uploadSelectedFile;
+
+            if (!token) {
+                showSnack('Enter your GitHub access token first', 'error');
+                return;
+            }
+            if (!USERNAME_RE.test(username)) {
+                showSnack('Enter a USERID', 'error');
+                return;
+            }
+            if (/[\\/]/.test(username)) {
+                showSnack('USERID cannot contain slashes', 'error');
+                return;
+            }
+            if (!file) {
+                showSnack('Choose an image file to upload', 'error');
+                return;
+            }
+
+            const ext = extensionFromFile(file);
+            if (!ext) {
+                showSnack("Couldn't determine the file's extension", 'error');
+                return;
+            }
+
+            const targetFilename = `${username}.${ext}`;
+            const submitBtn = document.getElementById('uploadSubmitBtn');
+            const submitIcon = submitBtn.querySelector('.material-icons-round');
+            submitBtn.disabled = true;
+            submitIcon.classList.add('spin-icon');
+            submitIcon.textContent = 'autorenew';
+
+            try {
+                const base64 = await fileToBase64(file);
+                const targetSha = await getFileSha(targetFilename);
+
+
+                await ghRequest('PUT', `${CONTENTS_BASE}/${encodeURIComponent(targetFilename)}`, token, {
+                    content: base64,
+                    message: `Upload banner for ${username}`,
+                    branch: REPO_BRANCH,
+                    ...(targetSha ? {
+                        sha: targetSha
+                    } : {})
+                }, 'Upload failed');
+
+                const existing = banners.find(b => b.username === username || b.jsonId === username);
+                if (existing && existing.filename !== targetFilename) {
+                    try {
+                        const oldSha = await getFileSha(existing.filename);
+                        if (oldSha) {
+                            await ghRequest('DELETE', `${CONTENTS_BASE}/${encodeURIComponent(existing.filename)}`, token, {
+                                message: `Remove old banner file for ${username}`,
+                                sha: oldSha,
+                                branch: REPO_BRANCH
+                            }, 'Cleanup failed');
+                        }
+                    } catch (cleanupErr) {
+                        console.warn('Old banner file could not be removed automatically:', cleanupErr);
+                    }
+                }
+
+                let jsonSynced = true;
+                try {
+                    await addToBannersJson(username, rawUrl(targetFilename), token);
+                } catch (jsonErr) {
+                    jsonSynced = false;
+                    console.error(`${JSON_PATH} sync failed after upload:`, jsonErr);
+                }
+
+                if (jsonSynced) {
+                    showSnack(`Uploaded banner for ${username} and synced ${JSON_PATH}`);
+                } else {
+                    showSnack(`Uploaded banner for ${username}, but ${JSON_PATH} sync failed, update it manually`, 'error');
+                }
+                closeUploadModal();
+                await loadBanners();
+            } catch (e) {
+                showSnack('Upload failed: ' + e.message, 'error');
+                console.error(e);
+            } finally {
+                submitIcon.classList.remove('spin-icon');
+                submitIcon.textContent = 'cloud_upload';
+                updateUploadButtonState();
+            }
+        }
+
+        let pendingRenameIdx = null;
+
+        function renameTargetFilename(banner, id) {
+            return banner.ext ? `${id}.${banner.ext}` : id;
+        }
+
+        function openRenameModal(idx) {
+            const banner = banners[idx];
+            if (!banner) return;
+            pendingRenameIdx = idx;
+            document.getElementById('renameCurrent').textContent = banner.filename;
+            const input = document.getElementById('renameInput');
+
+            input.value = banner.jsonId || banner.username;
+            updateRenamePreview();
+            document.getElementById('renameOverlay').classList.add('open');
+            setTimeout(() => {
+                input.focus();
+                input.select();
+            }, 50);
+        }
+
+        function closeRenameModal() {
+            document.getElementById('renameOverlay').classList.remove('open');
+            pendingRenameIdx = null;
+        }
+
+        function closeRenameModalOnOverlay(e) {
+            if (e.target.id === 'renameOverlay') closeRenameModal();
+        }
+
+        function updateRenamePreview() {
+            const banner = banners[pendingRenameIdx];
+            if (!banner) return;
+            const id = document.getElementById('renameInput').value.trim();
+            const preview = document.getElementById('renamePreview');
+            const btn = document.getElementById('renameSubmitBtn');
+
+            const badChars = /[\\/]/.test(id);
+            if (!id) {
+                preview.textContent = '-';
+            } else if (badChars) {
+                preview.textContent = 'USERID cannot contain slashes';
+            } else if (!banner.ext) {
+                preview.textContent = "Can't detect this file's extension";
+            } else {
+                preview.textContent = renameTargetFilename(banner, id);
+            }
+
+            const valid = !!id && !badChars && !!banner.ext;
+            const unchanged = valid && renameTargetFilename(banner, id) === banner.filename && banner.jsonId === id;
+            btn.disabled = !valid || unchanged;
+        }
+
+        async function confirmRename() {
+            const idx = pendingRenameIdx;
+            const banner = banners[idx];
+            if (!banner) return;
+
+            const token = getToken();
+            if (!token) {
+                showSnack('Enter your GitHub access token first', 'error');
+                return;
+            }
+
+            const newId = document.getElementById('renameInput').value.trim();
+            if (!newId || /[\\/]/.test(newId) || !banner.ext) return;
+
+            const newFilename = renameTargetFilename(banner, newId);
+            const moveFile = newFilename !== banner.filename;
+
+            if (moveFile && banners.some(b => b.filename === newFilename)) {
+                showSnack(`A file named ${newFilename} already exists`, 'error');
+                return;
+            }
+
+            const btn = document.getElementById('renameSubmitBtn');
+            const cancelBtn = document.getElementById('renameCancelBtn');
+            const icon = btn.querySelector('.material-icons-round');
+            btn.disabled = true;
+            cancelBtn.disabled = true;
+            icon.classList.add('spin-icon');
+            icon.textContent = 'autorenew';
+
+            try {
+
+                const {
+                    data
+                } = await fetchBannersJson(token);
+                const matches = Object.keys(data).filter(k => filenameFromUrl(data[k]) === banner.filename);
+                if (matches.length > 1) {
+                    throw new Error(`${JSON_PATH} has ${matches.length} entries pointing at this file, fix that manually first`);
+                }
+                const oldKey = matches.length ? matches[0] : null;
+                if (newId in data && newId !== oldKey) {
+                    throw new Error(`${JSON_PATH} already has an entry for ${newId}`);
+                }
+
+                const newUrl = rawUrl(newFilename);
+                const next = {};
+                let placed = false;
+                Object.keys(data).forEach(k => {
+                    if (k === oldKey) {
+                        next[newId] = newUrl;
+                        placed = true;
+                    } else next[k] = data[k];
+                });
+                if (!placed) next[newId] = newUrl;
+
+                const fileSha = moveFile ? await getFileSha(banner.filename) : null;
+                if (moveFile && !fileSha) throw new Error('Could not find that file in the repository');
+
+                const ref = await ghRequest('GET', `${API_ROOT}/git/ref/heads/${REPO_BRANCH}`, token, null, 'Could not read the branch');
+                const headSha = ref.object.sha;
+                const headCommit = await ghRequest('GET', `${API_ROOT}/git/commits/${headSha}`, token, null, 'Could not read the latest commit');
+
+                const tree = [];
+                if (moveFile) {
+                    tree.push({
+                        path: `${BANNERS_DIR}/${newFilename}`,
+                        mode: '100644',
+                        type: 'blob',
+                        sha: fileSha
+                    });
+                    tree.push({
+                        path: `${BANNERS_DIR}/${banner.filename}`,
+                        mode: '100644',
+                        type: 'blob',
+                        sha: null
+                    });
+                }
+                tree.push({
+                    path: JSON_PATH,
+                    mode: '100644',
+                    type: 'blob',
+                    content: JSON.stringify(next, null, 2)
+                });
+
+                const newTree = await ghRequest('POST', `${API_ROOT}/git/trees`, token, {
+                    base_tree: headCommit.tree.sha,
+                    tree
+                }, 'Could not create the new tree');
+                const newCommit = await ghRequest('POST', `${API_ROOT}/git/commits`, token, {
+                    message: `Rename ${oldKey || banner.username} to ${newId}`,
+                    tree: newTree.sha,
+                    parents: [headSha]
+                }, 'Could not create the commit');
+                await ghRequest('PATCH', `${API_ROOT}/git/refs/heads/${REPO_BRANCH}`, token, {
+                    sha: newCommit.sha
+                }, 'Could not update the branch');
+
+                showSnack(`Renamed to ${newFilename} and synced ${JSON_PATH}`);
+                closeRenameModal();
+                await loadBanners();
+            } catch (e) {
+                showSnack('Rename failed: ' + e.message, 'error');
+                console.error(e);
+            } finally {
+                icon.classList.remove('spin-icon');
+                icon.textContent = 'drive_file_rename_outline';
+                cancelBtn.disabled = false;
+                if (pendingRenameIdx !== null) updateRenamePreview();
+            }
+        }
+
+        let pendingDeleteIdx = null;
+
+        function openDeleteModal(idx) {
+            const banner = banners[idx];
+            if (!banner) return;
+            pendingDeleteIdx = idx;
+            document.getElementById('deleteModalText').textContent =
+                `Delete the banner for ${banner.username}? This permanently removes it from the repository.`;
+            document.getElementById('deleteOverlay').classList.add('open');
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('deleteOverlay').classList.remove('open');
+            pendingDeleteIdx = null;
+        }
+
+        function closeDeleteModalOnOverlay(e) {
+            if (e.target.id === 'deleteOverlay') closeDeleteModal();
+        }
+        async function confirmDeleteBanner() {
+            if (pendingDeleteIdx === null) return;
+            const idx = pendingDeleteIdx;
+
+            const deleteBtn = document.querySelector('#deleteOverlay .btn-danger');
+            const cancelBtn = document.querySelector('#deleteOverlay .btn-outlined');
+            const deleteIcon = deleteBtn.querySelector('.material-icons-round');
+
+            deleteBtn.disabled = true;
+            cancelBtn.disabled = true;
+            deleteIcon.classList.add('spin-icon');
+            deleteIcon.textContent = 'autorenew';
+
+            const success = await deleteBanner(idx);
+
+            deleteBtn.disabled = false;
+            cancelBtn.disabled = false;
+            deleteIcon.classList.remove('spin-icon');
+            deleteIcon.textContent = 'delete';
+
+            if (success) closeDeleteModal();
+        }
+
+        async function deleteBanner(idx) {
+            const banner = banners[idx];
+            if (!banner) return false;
+
+            const token = getToken();
+            if (!token) {
+                showSnack('Enter your GitHub access token first', 'error');
+                return false;
+            }
+
+            try {
+
+                const sha = await getFileSha(banner.filename);
+                if (!sha) throw new Error('Could not find that file in the repository');
+
+                await ghRequest('DELETE', `${CONTENTS_BASE}/${encodeURIComponent(banner.filename)}`, token, {
+                    message: `Delete banner for ${banner.username}`,
+                    sha: sha,
+                    branch: REPO_BRANCH
+                }, 'Delete failed');
+
+                let jsonSynced = true;
+                try {
+                    await removeFromBannersJson(banner.filename, token);
+                } catch (jsonErr) {
+                    jsonSynced = false;
+                    console.error(`${JSON_PATH} sync failed after delete:`, jsonErr);
+                }
+
+                if (jsonSynced) {
+                    showSnack(`Deleted banner for ${banner.username} and synced ${JSON_PATH}`);
+                } else {
+                    showSnack(`Deleted banner for ${banner.username}, but ${JSON_PATH} sync failed, update it manually`, 'error');
+                }
+                await loadBanners();
+                return true;
+            } catch (e) {
+                showSnack('Delete failed: ' + e.message, 'error');
+                console.error(e);
+                return false;
+            }
+        }
+
+        restoreUrlFromStorage();
+        restoreTokenFromStorage();
+        setTimeout(loadBanners, 1000);
+    </script>
 
 </body>
+
 </html>
